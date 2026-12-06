@@ -3,7 +3,7 @@
 ## Thông tin dự án
 - Repo: https://github.com/TonyNguyen91/ChineseEZ (nhánh `main`)
 - Mục tiêu: web app học tiếng Trung trên điện thoại (Chrome Android) theo kiểu SuperChinese, cho người Việt đi làm, học từ con số 0, mục tiêu giao tiếp công việc.
-- Phiên bản hiện tại: 0.1.0
+- Phiên bản hiện tại: 0.2.0
 - Thư mục local của Tung: `D:\Github\ChineseEZ`
 
 ## Quyết định đã chốt
@@ -24,9 +24,20 @@
 ## Cấu trúc file
 - `PRD.md` — xương sống tính năng
 - `memory.md`, `Progress.md`, `CHANGELOG.md`, `VERSION`
+- `index.html` — khung app + thanh tab; nạp script theo thứ tự (data → tiện ích → app)
+- `css/style.css` — toàn bộ giao diện (biến màu ở `:root`, màu thanh điệu --t1..--t5)
+- `js/data/course.js` — dữ liệu khóa học `window.COURSE` (chapters → lessons → words/sentences)
+- `js/pinyin.js` — tách dấu thanh, số thanh, đặt dấu thanh
+- `js/store.js` — lưu tiến độ localStorage key `chineseez.v1` (lessons, words + trường SRS, xp)
+- `js/tts.js` — giọng đọc máy zh-CN / vi-VN
+- `js/sfx.js` — âm báo đúng/sai bằng Web Audio
+- `js/characters.js` — nhân vật SVG (hiện có Thầy Bảo Bảo)
+- `js/exercises.js` — `LessonPlayer`: xây chuỗi bước, các dạng bài tập, màn kết quả
+- `js/app.js` — `APP_VERSION`, điều hướng tab, trang chủ lộ trình, tab Tôi
 
 ## Lỗi đã gặp & cách sửa
-- (chưa có)
+- [2026-12-06] Push tag từ phiên cloud bị proxy git trả 403 — tag chỉ có ở máy cloud; push code bình thường. Tung tự push tag từ máy nhà hoặc tạo release trên GitHub.
+- [2026-12-06] scrollIntoView ở trang chủ làm mất phần đầu — chỉ cuộn khi bài tiếp theo nằm ngoài màn hình.
 
 ## Không làm
 - Không dùng nội dung/nhân vật/âm thanh/logo của SuperChinese.

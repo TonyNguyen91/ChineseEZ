@@ -1,4 +1,13 @@
 # Changelog — ChineseEZ
 
+## [0.2.0] — 2026-12-06
+- Dựng khung app: thanh tab dưới (Học, Ôn tập, Luyện nói, Sổ từ, Tôi), giao diện tối ưu điện thoại.
+- Tab Học: bản đồ lộ trình theo chương, mở khóa bài lần lượt, hiển thị số sao.
+- Trình phát bài học: thẻ từ mới, nghe-chọn nghĩa, nghe-chọn chữ, chữ→nghĩa, nghĩa→chữ, chọn thanh điệu, ghép cặp, sắp xếp câu; câu sai hỏi lại cuối bài; màn hình kết quả.
+- Nội dung: 5 bài Pinyin + 3 bài HSK1 đầu (chào hỏi, giới thiệu, số đếm).
+- Phát âm bằng giọng đọc máy (zh-CN), nút đọc chậm; âm báo đúng/sai.
+- Thầy Bảo Bảo (gấu trúc SVG) ở trang chủ, phản hồi bài tập, kết quả.
+- Lưu tiến độ trong localStorage; tab Tôi có thống kê và nút xóa tiến độ.
+
 ## [0.1.0] — 2026-12-06
 - Khởi tạo dự án: PRD v1.2, memory.md, Progress.md, CHANGELOG.md, VERSION.
