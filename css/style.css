@@ -319,3 +319,33 @@ body.in-lesson #tabbar { display: none; }
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-4px); }
 }
+
+/* ---------- Ôn tập (v0.4.0) ---------- */
+#tabbar button { position: relative; }
+.badge {
+  position: absolute; top: 6px; left: 50%; margin-left: 6px;
+  min-width: 18px; height: 18px; padding: 0 5px;
+  border-radius: 9px; background: var(--red); color: #fff;
+  font-size: 11px; font-style: normal; font-weight: 700; line-height: 18px;
+}
+.badge[hidden] { display: none; }
+.due-chip {
+  margin-top: 10px; padding: 8px 12px; border-radius: 20px;
+  background: #FFE9E7; color: var(--red-dark); font-size: 14px; width: 100%; text-align: left;
+}
+.review-home { padding: 0 16px; display: flex; flex-direction: column; gap: 14px; }
+.review-home .hello { padding: 0; }
+.review-home .btn + .btn { margin-top: 0; }
+.accent { color: var(--red); }
+.counter { font-size: 13px; color: var(--muted); font-weight: 600; min-width: 40px; text-align: right; }
+.rate { display: flex; gap: 12px; }
+.rate-btn {
+  flex: 1; height: 64px; border-radius: 16px; color: #fff;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.rate-btn b { font-size: 17px; }
+.rate-btn span { font-size: 12px; opacity: .9; }
+.rate-btn.again { background: var(--bad); box-shadow: 0 4px 0 #B8363A; }
+.rate-btn.hard { background: var(--t3); box-shadow: 0 4px 0 #C26E1C; }
+.rate-btn.easy { background: var(--green); box-shadow: 0 4px 0 #23915A; }
+.rate-btn:active { transform: translateY(2px); }

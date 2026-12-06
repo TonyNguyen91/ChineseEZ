@@ -434,5 +434,5 @@ window.LessonPlayer = (function () {
     $('#rsAgain').onclick = () => start(lesson, handlers);
   }
 
-  return { start };
+  return { start, distractors, shuffle };
 })();

@@ -1,5 +1,11 @@
 # Changelog — ChineseEZ
 
+## [0.4.0] — 2026-12-06
+- Tab Ôn tập thông minh: lặp lại ngắt quãng (SM-2 rút gọn) — câu hỏi nhanh (nhìn chữ / nghe) rồi tự đánh giá Quên / Khó / Nhớ, nút hiện số ngày đến lần ôn sau.
+- Từ mới học được hẹn ôn vào ngày mai; từ làm sai trong bài được đưa vào ôn ngay.
+- Trang chủ hiện "Hôm nay cần ôn: N từ"; tab Ôn tập có huy hiệu số từ đến hạn.
+- Chế độ "Ôn từ hay sai" (10 từ sai nhiều nhất); thống kê Từ đã học / Đang nhớ / Thuộc lòng.
+
 ## [0.3.0] — 2026-12-06
 - Bổ sung toàn bộ HSK1: 149 từ, 13 bài theo chủ đề trong 4 phần (gia đình, đồng nghiệp, ngày tháng, giờ giấc, ăn uống, mua sắm, đi lại, văn phòng, học tập, thời tiết…), mỗi bài 3 câu sắp xếp.
 - Sửa lỗi: đáp án nhiễu có thể trùng chữ Hán với đáp án đúng (chữ xuất hiện ở cả bài Pinyin và HSK).

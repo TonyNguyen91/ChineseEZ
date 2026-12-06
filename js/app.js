@@ -1,5 +1,5 @@
 /* ChineseEZ — điều hướng & màn hình chính */
-const APP_VERSION = '0.3.0';
+const APP_VERSION = '0.4.0';
 
 (function () {
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -33,6 +33,7 @@ const APP_VERSION = '0.3.0';
     const doneCount = list.filter(l => Store.lesson(l.id)).length;
     const nextLesson = list.find(l => !Store.lesson(l.id)) || list[list.length - 1];
     const g = greeting();
+    const due = Store.dueWords().length;
     const scr = $('#screen');
     scr.innerHTML = `
       <header class="home-top">
@@ -46,6 +47,7 @@ const APP_VERSION = '0.3.0';
           <p>Hôm nay học tiếp <b>${esc(nextLesson.title)}</b> nhé.</p>
           <div class="mini-progress"><div style="width:${Math.round(doneCount / list.length * 100)}%"></div></div>
           <p class="muted small">Đã xong ${doneCount}/${list.length} bài</p>
+          ${due ? `<button class="due-chip" id="homeDue">🔁 Hôm nay cần ôn: <b>${due}</b> từ</button>` : ''}
         </div>
       </section>
       ${TTS.hasChinese ? '' : `<div class="banner warn">Máy chưa có giọng đọc tiếng Trung. Vào Cài đặt → Chuyển văn bản thành giọng nói → Google → tải "Tiếng Trung (Trung Quốc)".</div>`}
@@ -76,6 +78,8 @@ const APP_VERSION = '0.3.0';
       </section>
       <footer class="app-foot">ChineseEZ v${APP_VERSION}</footer>`;
 
+    const dueBtn = $('#homeDue');
+    if (dueBtn) dueBtn.onclick = () => show('review');
     scr.querySelectorAll('.node').forEach(n => {
       n.onclick = () => {
         const lesson = list.find(l => l.id === n.dataset.id);
@@ -103,6 +107,45 @@ const APP_VERSION = '0.3.0';
         <p class="muted">${desc}</p>
       </section>
       <footer class="app-foot">ChineseEZ v${APP_VERSION}</footer>`;
+  }
+
+  /* ---------- Tab Ôn tập ---------- */
+  function renderReview() {
+    const due = Store.dueWords();
+    const all = Object.values(Store.data.words);
+    const now = Date.now();
+    const DAY = 864e5;
+    const soon = all.filter(w => w.due > now && w.due <= now + DAY).length;
+    const mastered = all.filter(w => w.interval >= 21).length;
+    const learning = all.length - mastered;
+    $('#screen').innerHTML = `
+      <header class="page-top"><h1>Ôn tập</h1></header>
+      <section class="review-home">
+        <div class="hello">
+          ${Characters.panda(due.length ? 'talk' : 'happy', 84)}
+          <div class="bubble">
+            ${all.length === 0
+              ? '<div class="bubble-title">Chưa có từ nào để ôn</div><p>Học bài đầu tiên ở tab <b>Học</b> nhé!</p>'
+              : due.length
+                ? `<div class="bubble-title">Có <span class="accent">${due.length}</span> từ cần ôn hôm nay</div><p>Ôn ngay để không quên nhé. Mỗi lượt tối đa 20 từ.</p>`
+                : `<div class="bubble-title">Tuyệt! Đã ôn hết hôm nay 🎉</div><p>${soon ? `Ngày mai có ${soon} từ đến hạn.` : 'Học thêm bài mới để có từ ôn.'}</p>`}
+          </div>
+        </div>
+        <div class="stats card">
+          <div><b>${all.length}</b><span>Từ đã học</span></div>
+          <div><b>${learning}</b><span>Đang nhớ</span></div>
+          <div><b>${mastered}</b><span>Thuộc lòng</span></div>
+        </div>
+        ${due.length ? `<button class="btn primary block" id="rvStart">Bắt đầu ôn (${Math.min(due.length, 20)} từ)</button>` : ''}
+        ${all.length ? `<button class="btn ghost block" id="rvWeak">Ôn từ hay sai</button>` : ''}
+        <p class="muted small center">“Thuộc lòng” = khoảng cách ôn từ 21 ngày trở lên.</p>
+      </section>
+      <footer class="app-foot">ChineseEZ v${APP_VERSION}</footer>`;
+    const back = () => show('review');
+    const s = $('#rvStart');
+    if (s) s.onclick = () => Review.start(due, back);
+    const wk = $('#rvWeak');
+    if (wk) wk.onclick = () => Review.start(LessonPlayer.shuffle(Store.weakWords(10)), back);
   }
 
   /* ---------- Tab Tôi ---------- */
@@ -138,14 +181,22 @@ const APP_VERSION = '0.3.0';
 
   const TABS = {
     learn: renderLearn,
-    review: () => renderSoon('Ôn tập', 'Ôn tập thông minh: app tự nhắc những từ bạn sắp quên hoặc hay sai.'),
+    review: renderReview,
     speak: () => renderSoon('Luyện nói', 'Đọc vào mic, chấm điểm từng chữ và thanh điệu, nhập vai hội thoại với Lý Na.'),
     words: () => renderSoon('Sổ từ vựng', 'Danh sách từ đã học, tìm kiếm và đánh dấu từ khó.'),
     me: renderMe
   };
 
+  function updateBadge() {
+    const n = Store.dueWords().length;
+    const b = $('#reviewBadge');
+    b.hidden = !n;
+    b.textContent = n > 99 ? '99+' : n;
+  }
+
   function show(tab) {
     currentTab = tab;
+    updateBadge();
     document.querySelectorAll('#tabbar button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
     $('#screen').scrollTop = 0;
     TABS[tab]();
@@ -154,6 +205,7 @@ const APP_VERSION = '0.3.0';
   document.querySelectorAll('#tabbar button').forEach(b => {
     b.onclick = () => show(b.dataset.tab);
   });
+  window.addEventListener('store-change', updateBadge);
 
   // Giọng đọc tải chậm trên một số máy → vẽ lại banner khi có
   if (window.speechSynthesis) {

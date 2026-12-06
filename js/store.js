@@ -32,17 +32,73 @@ window.Store = (function () {
     };
     const now = Date.now();
     words.forEach(w => {
-      const rec = data.words[w.h] || { h: w.h, p: w.p, v: w.v, lesson: id, added: now, due: now, ease: 2.5, interval: 0, reps: 0, wrong: 0 };
-      if (wrongSet.has(w.h)) { rec.wrong += 1; rec.due = now; }
+      // Từ mới: ôn lần đầu vào ngày mai; từ làm sai: ôn ngay
+      const rec = data.words[w.h] || { h: w.h, p: w.p, v: w.v, lesson: id, added: now, due: startOfDay(now) + DAY, ease: 2.5, interval: 1, reps: 0, wrong: 0, star: false };
+      if (wrongSet.has(w.h)) { rec.wrong += 1; rec.due = now; rec.interval = 0; }
       data.words[w.h] = rec;
     });
     data.xp += 10 + stars * 5;
     save();
   }
 
+  const DAY = 24 * 3600 * 1000;
+  function startOfDay(t) { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); }
+
+  /* Thuật toán lặp lại ngắt quãng (SM-2 rút gọn)
+   * q: 0 = Quên, 1 = Khó, 2 = Nhớ
+   */
+  function reviewWord(h, q) {
+    const r = data.words[h];
+    if (!r) return;
+    const now = Date.now();
+    if (q === 0) {
+      r.reps = 0;
+      r.interval = 0;
+      r.ease = Math.max(1.3, r.ease - 0.2);
+      r.wrong += 1;
+      r.due = now + 10 * 60 * 1000; // 10 phút sau hỏi lại
+    } else {
+      r.interval = nextInterval(r, q);
+      r.ease = q === 1 ? Math.max(1.3, r.ease - 0.15) : Math.min(3, r.ease + 0.05);
+      r.reps += 1;
+      r.due = startOfDay(now) + r.interval * DAY;
+    }
+    r.last = now;
+    data.xp += 1;
+    save();
+    window.dispatchEvent(new Event('store-change'));
+  }
+
+  /* Số ngày đến lần ôn tiếp theo (dùng chung cho lưu và hiển thị trên nút) */
+  function nextInterval(r, q) {
+    const iv = Math.max(1, r.interval || 1);
+    if (q === 1) return Math.max(1, Math.round(iv * 1.2));
+    if (r.reps === 0) return 2;
+    if (r.reps === 1) return 4;
+    return Math.round(iv * r.ease);
+  }
+
+  function previewInterval(h, q) {
+    const r = data.words[h];
+    if (!r) return 1;
+    return nextInterval(r, q);
+  }
+
+  function dueWords() {
+    const now = Date.now();
+    return Object.values(data.words).filter(w => w.due <= now).sort((a, b) => a.due - b.due);
+  }
+
+  /* Từ yếu: hay sai / độ dễ thấp — dùng khi không có từ đến hạn */
+  function weakWords(n) {
+    return Object.values(data.words)
+      .sort((a, b) => (b.wrong - a.wrong) || (a.ease - b.ease))
+      .slice(0, n);
+  }
+
   return {
     get data() { return data; },
-    lesson, finishLesson, save,
+    lesson, finishLesson, save, reviewWord, dueWords, weakWords, previewInterval,
     reset() { data = blank(); save(); }
   };
 })();
