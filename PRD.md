@@ -52,15 +52,22 @@
 - ✅ Phát âm bằng giọng đọc có sẵn của máy (Web Speech API, `zh-CN`).
 - ❌ Không có video bài giảng, không có nhân vật hoạt hình.
 
-#### Feature 3: Luyện nói chấm điểm
-**Story:** Là người học, tôi muốn đọc từ/câu vào mic và được chấm điểm, để biết mình phát âm đúng chưa.
+#### Feature 3: Luyện nói chấm điểm (theo kiểu SuperChinese)
+**Story:** Là người học, tôi muốn đọc từ/câu/hội thoại vào mic, được chấm điểm chi tiết từng chữ và thanh điệu, nghe lại giọng mình so với giọng mẫu, để sửa phát âm như khi học với SuperChinese.
 
 **Done khi:**
-- ✅ Dạng bài tập "Đọc to": nghe mẫu → bấm mic → đọc → app nhận dạng (SpeechRecognition `zh-CN`).
-- ✅ Chấm điểm 0–100 bằng cách so chữ Hán/pinyin nhận dạng được với đáp án; hiện từ nào đúng (xanh) / sai (đỏ).
-- ✅ Cho phép đọc lại, hoặc bỏ qua nếu không tiện nói.
+- ✅ **Đọc to trong bài học:** nghe mẫu → bấm giữ/bấm mic → đọc → app nhận dạng (SpeechRecognition `zh-CN`) và chấm.
+- ✅ **Chấm điểm từng chữ:** tổng điểm 0–100 + từng chữ Hán tô màu xanh (đúng) / vàng (gần đúng, sai thanh điệu) / đỏ (sai hoặc thiếu); bấm vào chữ để xem pinyin đúng và nghe lại.
+- ✅ **Phân tích thanh điệu:** đo cao độ giọng (Web Audio, pitch detection) và vẽ đường thanh điệu của người học chồng lên đường mẫu 1-2-3-4; báo "thanh 3 chưa xuống đủ thấp", "thanh 4 chưa dứt khoát"… (mức gần đúng, dùng để luyện tập).
+- ✅ **Ghi âm & nghe lại:** nghe lại giọng mình ngay sau khi đọc, xen kẽ với giọng mẫu để so sánh.
+- ✅ **Nói theo (shadowing) câu:** câu mẫu được đọc → người học nói lại → chấm từng câu; có tốc độ chậm.
+- ✅ **Nhập vai hội thoại:** đoạn hội thoại ngắn theo chủ đề bài (2 vai A/B); app đọc vai A, người học nói vai B, chấm từng lượt, cuối cùng nghe lại cả đoạn.
+- ✅ **Tab "Luyện nói" riêng** trên thanh menu dưới: chọn luyện từ / câu / hội thoại từ các bài đã học, ưu tiên những từ đọc điểm thấp.
+- ✅ **Lịch sử điểm nói:** điểm trung bình theo ngày, danh sách từ phát âm yếu (điểm < 60) để luyện lại.
+- ✅ Bài đọc đạt điểm ≥ 60 mới tính qua (có nút "Bỏ qua lần này" nếu không tiện nói).
 - ✅ Nếu trình duyệt không hỗ trợ mic/nhận dạng: ẩn bài nói và báo rõ cho người dùng.
-- ❌ Không chấm chi tiết từng thanh điệu theo phổ âm (chỉ dựa trên kết quả nhận dạng).
+- ❌ Không dùng dịch vụ chấm phát âm trả phí (như SpeechSuper, Azure Pronunciation) — điểm là ước lượng từ nhận dạng giọng nói + đo cao độ, không chính xác bằng app thương mại.
+- ❌ Không lưu file ghi âm lâu dài (chỉ giữ bản ghi gần nhất trong phiên để nghe lại).
 
 #### Feature 4: Ôn tập thông minh
 **Story:** Là người học, tôi muốn app tự nhắc ôn những từ sắp quên hoặc hay sai, để không phải tự nhớ cần ôn gì.
@@ -113,7 +120,6 @@
 
 - [ ] Chủ đề giao tiếp công việc / nhà máy — từ vựng & hội thoại: khuôn mẫu, bản vẽ, kiểm hàng, báo giá, họp…
 - [ ] HSK2, HSK3 — mở rộng lộ trình.
-- [ ] Hội thoại tình huống — nghe đoạn hội thoại ngắn và chọn câu trả lời.
 - [ ] Thầy giáo AI hội thoại — cần API AI trả phí, có internet.
 - [ ] Chế độ tối (dark mode).
 - [ ] File âm thanh MP3 thu sẵn thay cho giọng đọc của máy.
@@ -146,6 +152,12 @@
 2. Nhận kết quả văn bản → so với đáp án (chữ Hán + chuyển pinyin) → tính điểm.
 3. Hết thời gian/không nghe thấy → báo "Không nghe rõ, thử lại".
 ❌ Không xử lý: nhận dạng offline (Chrome Android cần internet cho nhận dạng); iPhone/Firefox không đảm bảo.
+
+### Web Audio API + MediaRecorder — Ghi âm & đo thanh điệu
+1. Cùng lúc nhận dạng, mở luồng micro (getUserMedia) để ghi âm (MediaRecorder) và đo cao độ theo thời gian (autocorrelation).
+2. Chuẩn hóa đường cao độ theo giọng người dùng, chia theo số âm tiết, so dạng đường với mẫu thanh điệu 1-2-3-4 → điểm thanh điệu từng chữ.
+3. Phát lại bản ghi để người học so sánh với giọng mẫu.
+⚠️ Rủi ro: trên một số máy Android, nhận dạng giọng nói và ghi âm không dùng chung micro được. Phương án dự phòng: ghi âm + đo cao độ trước, rồi mới nhận dạng; hoặc tắt phần ghi âm trên máy đó và báo cho người dùng.
 
 ---
 
@@ -187,7 +199,7 @@
 
 **Giới hạn:**
 - Budget: 0đ (không dùng dịch vụ trả phí).
-- Timeline: TBD — đề xuất MVP (Feature 1–5) trong khoảng 5–7 phiên làm việc.
+- Timeline: TBD — đề xuất MVP (Feature 1–5) trong khoảng 7–9 phiên làm việc (Feature 3 mở rộng chiếm ~2–3 phiên).
 - Team size: 1 người (Tung) + trợ lý AI.
 - Tech constraints: Không build, không backend; thư viện ngoài chỉ thêm khi Tung đồng ý.
 
@@ -203,3 +215,4 @@
 | Ngày | Thay đổi | Người cập nhật |
 |---|---|---|
 | 2026-12-06 | v1 — draft đầu tiên | Claude + Tung |
+| 2026-12-06 | v1.1 — mở rộng Feature 3 Luyện nói theo kiểu SuperChinese (chấm từng chữ, thanh điệu, ghi âm, shadowing, nhập vai hội thoại, tab riêng, lịch sử điểm) | Claude + Tung |
