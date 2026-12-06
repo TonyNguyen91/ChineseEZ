@@ -244,3 +244,4 @@
 | 2026-12-06 | app v0.2.0 — khung app, lộ trình, trình phát bài học (một phần Feature 1, 2, 6) | Claude |
 | 2026-12-06 | app v0.3.0 — đủ nội dung HSK1 (149 từ, 13 bài) — hoàn thành nội dung Feature 1 | Claude |
 | 2026-12-06 | app v0.4.0 — Feature 4 Ôn tập thông minh hoàn thành | Claude |
+| 2026-12-06 | app v0.5.0 — Feature 5 Sao lưu tiến độ hoàn thành | Claude |

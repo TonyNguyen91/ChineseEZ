@@ -1,5 +1,5 @@
 /* ChineseEZ — điều hướng & màn hình chính */
-const APP_VERSION = '0.4.0';
+const APP_VERSION = '0.5.0';
 
 (function () {
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -50,6 +50,7 @@ const APP_VERSION = '0.4.0';
           ${due ? `<button class="due-chip" id="homeDue">🔁 Hôm nay cần ôn: <b>${due}</b> từ</button>` : ''}
         </div>
       </section>
+      ${Store.needsBackup() ? '<div class="banner warn">Đã hơn 7 ngày chưa sao lưu tiến độ — vào tab <b>Tôi</b> → Xuất tiến độ.</div>' : ''}
       ${TTS.hasChinese ? '' : `<div class="banner warn">Máy chưa có giọng đọc tiếng Trung. Vào Cài đặt → Chuyển văn bản thành giọng nói → Google → tải "Tiếng Trung (Trung Quốc)".</div>`}
       <section class="map">
         ${COURSE.chapters.map(ch => `
@@ -148,6 +149,16 @@ const APP_VERSION = '0.4.0';
     if (wk) wk.onclick = () => Review.start(LessonPlayer.shuffle(Store.weakWords(10)), back);
   }
 
+  /* Thông báo ngắn ở đáy màn hình */
+  function toast(msg, kind = 'ok') {
+    const t = document.createElement('div');
+    t.className = 'toast ' + kind;
+    t.textContent = msg;
+    $('#app').appendChild(t);
+    setTimeout(() => t.classList.add('show'), 10);
+    setTimeout(() => { t.classList.remove('show'); setTimeout(() => t.remove(), 300); }, 2600);
+  }
+
   /* ---------- Tab Tôi ---------- */
   function renderMe() {
     const d = Store.data;
@@ -165,12 +176,53 @@ const APP_VERSION = '0.4.0';
           <div class="row"><span>Giọng đọc tiếng Trung</span><b>${TTS.hasChinese ? 'Có ✓' : 'Chưa có'}</b></div>
           <div class="row"><span>Phiên bản</span><b>v${APP_VERSION}</b></div>
         </div>
+        ${Store.needsBackup() ? '<div class="banner warn" style="margin:0">Đã hơn 7 ngày bạn chưa sao lưu tiến độ. Bấm “Xuất tiến độ” để lưu file phòng khi đổi máy.</div>' : ''}
+        <div class="card list">
+          <div class="row"><span>Sao lưu gần nhất</span><b>${d.lastBackup ? new Date(d.lastBackup).toLocaleDateString('vi-VN') : 'Chưa có'}</b></div>
+        </div>
+        <button class="btn ghost block" id="meExport">⬇️ Xuất tiến độ (file .json)</button>
+        <button class="btn ghost block" id="meImport">⬆️ Nhập tiến độ từ file</button>
+        <input type="file" id="meFile" accept=".json,application/json" hidden>
         <button class="btn ghost block" id="meTest">🔊 Nghe thử giọng đọc</button>
         <button class="btn danger-ghost block" id="meReset">Xóa toàn bộ tiến độ</button>
-        <p class="muted small center">Xuất / nhập tiến độ sẽ có ở bản tiếp theo.</p>
       </section>
       <footer class="app-foot">ChineseEZ v${APP_VERSION}</footer>`;
     $('#meTest').onclick = () => TTS.speak('你好，我是宝宝老师。');
+    $('#meExport').onclick = () => {
+      const blob = new Blob([Store.exportJSON()], { type: 'application/json' });
+      const a = document.createElement('a');
+      const day = new Date().toISOString().slice(0, 10);
+      a.href = URL.createObjectURL(blob);
+      a.download = `chineseez-tien-do-${day}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+      toast('Đã xuất file tiến độ');
+      renderMe();
+    };
+    $('#meImport').onclick = () => $('#meFile').click();
+    $('#meFile').onchange = e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 5 * 1024 * 1024) { toast('File quá lớn (tối đa 5 MB)', 'bad'); return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const d = Store.parseBackup(reader.result);
+          const n = Object.keys(d.words).length;
+          if (confirm(`Nhập tiến độ từ file (${n} từ, ${Object.keys(d.lessons).length} bài)? Tiến độ hiện tại sẽ bị thay thế.`)) {
+            Store.importData(d);
+            toast('Đã nhập tiến độ');
+            renderMe();
+          }
+        } catch (err) {
+          toast(err.message, 'bad');
+        }
+      };
+      reader.onerror = () => toast('Không đọc được file', 'bad');
+      reader.readAsText(file);
+    };
     $('#meReset').onclick = () => {
       if (confirm('Xóa toàn bộ tiến độ học? Thao tác này không hoàn tác được.')) {
         Store.reset();

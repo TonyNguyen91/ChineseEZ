@@ -349,3 +349,14 @@ body.in-lesson #tabbar { display: none; }
 .rate-btn.hard { background: var(--t3); box-shadow: 0 4px 0 #C26E1C; }
 .rate-btn.easy { background: var(--green); box-shadow: 0 4px 0 #23915A; }
 .rate-btn:active { transform: translateY(2px); }
+
+/* ---------- Thông báo (v0.5.0) ---------- */
+.toast {
+  position: absolute; left: 50%; bottom: calc(var(--tabbar-h) + 16px);
+  transform: translate(-50%, 20px); opacity: 0;
+  max-width: 90%; padding: 12px 18px; border-radius: 24px;
+  background: var(--ink); color: #fff; font-size: 14px; font-weight: 600;
+  transition: opacity .25s, transform .25s; z-index: 50; text-align: center;
+}
+.toast.bad { background: var(--bad); }
+.toast.show { opacity: 1; transform: translate(-50%, 0); }

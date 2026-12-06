@@ -96,8 +96,41 @@ window.Store = (function () {
       .slice(0, n);
   }
 
+  /* ---------- Sao lưu ---------- */
+  function exportJSON() {
+    data.lastBackup = Date.now();
+    save();
+    return JSON.stringify({ app: 'ChineseEZ', format: 1, exported: new Date().toISOString(), data }, null, 2);
+  }
+
+  /* Kiểm tra file trước khi ghi đè; ném lỗi tiếng Việt nếu sai */
+  function parseBackup(text) {
+    let obj;
+    try { obj = JSON.parse(text); } catch (e) { throw new Error('File không phải định dạng JSON.'); }
+    if (!obj || obj.app !== 'ChineseEZ' || !obj.data) throw new Error('Đây không phải file tiến độ của ChineseEZ.');
+    const d = obj.data;
+    if (typeof d.lessons !== 'object' || typeof d.words !== 'object' || d.lessons === null || d.words === null) {
+      throw new Error('File tiến độ bị hỏng hoặc thiếu dữ liệu.');
+    }
+    return d;
+  }
+
+  function importData(d) {
+    data = Object.assign(blank(), d, { lastBackup: Date.now() });
+    save();
+    window.dispatchEvent(new Event('store-change'));
+  }
+
+  /* Nhắc sao lưu khi đã học và quá 7 ngày chưa xuất file */
+  function needsBackup() {
+    if (!Object.keys(data.words).length) return false;
+    const since = data.lastBackup || data.created || Date.now();
+    return Date.now() - since > 7 * DAY;
+  }
+
   return {
     get data() { return data; },
+    exportJSON, parseBackup, importData, needsBackup,
     lesson, finishLesson, save, reviewWord, dueWords, weakWords, previewInterval,
     reset() { data = blank(); save(); }
   };

@@ -1,5 +1,25 @@
 # Progress — ChineseEZ
 
+## Phiên 2026-12-06 19:45 — v0.5.0
+### ✅ Đã làm
+- v0.3.0: đủ 149 từ HSK1, 13 bài theo chủ đề (4 phần); sửa lỗi đáp án nhiễu trùng chữ.
+- v0.4.0: tab Ôn tập thông minh (SM-2 rút gọn), "Hôm nay cần ôn" ở trang chủ, huy hiệu trên tab, chế độ ôn từ hay sai.
+- v0.5.0: xuất/nhập tiến độ JSON ở tab Tôi, nhắc sao lưu sau 7 ngày, toast.
+- Test tự động: đi hết 18 bài, một phiên ôn 12 từ, xuất/nhập file hợp lệ và sai định dạng — không lỗi JS.
+### 🔄 Đang dở
+- Tab Luyện nói, Sổ từ vẫn là màn "Sắp có".
+### 🐞 Lỗi còn tồn
+- Tag v0.1.0 → v0.5.0 chưa lên GitHub (proxy cloud chặn push tag, lỗi 403).
+- Chưa thử trên điện thoại thật.
+### ➡️ Bước tiếp theo
+1. Bật GitHub Pages (Tung tự bật hoặc cho phép).
+2. Feature 3 — Luyện nói chấm điểm: nhận dạng giọng nói, tô màu từng chữ, đo thanh điệu, ghi âm nghe lại, tab Luyện nói, lịch sử điểm.
+3. Feature 6 — Nhân vật Minh, Lý Na, Vương + video bài giảng hoạt hình + nhập vai hội thoại.
+4. PWA: manifest + service worker.
+5. SHOULD: Sổ từ vựng, XP/chuỗi ngày/mục tiêu, luyện viết chữ Hán.
+### 📝 Ghi chú cho phiên sau
+- Test: `python3 -m http.server 8765` trong repo; script Playwright ở `/home/claude/test` (không nằm trong repo).
+
 ## Phiên 2026-12-06 19:20 — v0.2.0
 ### ✅ Đã làm
 - Khung app + thanh tab 5 mục; tab Học có bản đồ lộ trình, mở khóa lần lượt, số sao.

@@ -1,5 +1,10 @@
 # Changelog — ChineseEZ
 
+## [0.5.0] — 2026-12-06
+- Tab Tôi: Xuất tiến độ ra file `chineseez-tien-do-YYYY-MM-DD.json`, Nhập tiến độ từ file (kiểm tra định dạng, hỏi xác nhận trước khi thay thế, giới hạn 5 MB).
+- Nhắc sao lưu ở trang chủ và tab Tôi khi đã hơn 7 ngày chưa xuất file.
+- Thông báo ngắn (toast) cho thao tác thành công / lỗi.
+
 ## [0.4.0] — 2026-12-06
 - Tab Ôn tập thông minh: lặp lại ngắt quãng (SM-2 rút gọn) — câu hỏi nhanh (nhìn chữ / nghe) rồi tự đánh giá Quên / Khó / Nhớ, nút hiện số ngày đến lần ôn sau.
 - Từ mới học được hẹn ôn vào ngày mai; từ làm sai trong bài được đưa vào ôn ngay.
