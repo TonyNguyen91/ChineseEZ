@@ -38,10 +38,11 @@
 - ✅ Bài đầu tiên mở sẵn; hoàn thành bài trước thì mở khóa bài sau.
 - ✅ Mỗi bài hiển thị trạng thái: khóa / đang học / đã xong (kèm số sao 0–3 theo điểm).
 - ✅ **Giao diện kiểu SuperChinese (từ v1.0.0):** nền tối xanh rêu với tranh phong cảnh núi sông (vẽ SVG riêng), các bài là vòng tròn lớn có hình minh họa, nối bằng đường uốn lượn.
-- ✅ Thanh trên cùng: huy hiệu cấp độ (PY / L1), huy chương theo XP (Đồng / Bạc / Vàng), chuỗi ngày học 🔥.
+- ✅ Thanh trên cùng: huy hiệu cấp độ (PY / L1 / L2), huy chương theo XP (Đồng / Bạc / Vàng), chuỗi ngày học 🔥.
 - ✅ Thanh dưới bản đồ: mục tiêu ngày "X/15 phút" (đếm thời gian học thật trong bài & ôn tập) + nút Ôn tập lớn có số từ đến hạn.
 - ✅ Nội dung: chương Pinyin (thanh mẫu, vận mẫu, 4 thanh điệu + thanh nhẹ) + toàn bộ ~150 từ HSK1 chia thành các bài theo chủ đề (chào hỏi, số đếm, thời gian, gia đình, công việc, mua sắm…).
-- ❌ Không làm HSK2 trở lên trong MVP.
+- ✅ **HSK2 (từ v1.7.0):** 4 chương, 12 bài, 151 từ mới HSK2, mỗi bài đủ 6 phần như HSK1; huy hiệu cấp độ L2.
+- ❌ Chưa làm HSK3 trở lên.
 
 #### Feature 2: Bài học tương tác
 **Story:** Là người học, tôi muốn mỗi bài ngắn (~5 phút) gồm học từ mới, câu mẫu và bài tập đa dạng, để nhớ lâu mà không chán.
@@ -149,7 +150,8 @@
 ### 🟠 NICE TO HAVE (sau này thêm)
 
 - [ ] Chủ đề giao tiếp công việc / nhà máy — từ vựng & hội thoại: khuôn mẫu, bản vẽ, kiểm hàng, báo giá, họp…
-- [ ] HSK2, HSK3 — mở rộng lộ trình.
+- [x] HSK2 — đã làm ở v1.7.0.
+- [ ] HSK3 — mở rộng lộ trình.
 - [ ] Thầy giáo AI hội thoại — cần API AI trả phí, có internet.
 - [ ] Chế độ tối (dark mode).
 - [ ] File âm thanh MP3 thu sẵn thay cho giọng đọc của máy.
@@ -260,3 +262,4 @@
 | 2026-12-06 | app v1.4.0 — Feature 7 Luyện viết chữ Hán (không dùng thư viện Hanzi Writer; chỉ dùng dữ liệu nét hanzi-writer-data, Arphic Public License — Tung duyệt/loại bỏ) | Claude |
 | 2026-12-06 | app v1.5.0 — PWA: manifest, service worker, offline, báo bản mới | Claude |
 | 2026-12-06 | app v1.6.0 — Chế độ nhà phát triển: mở khóa tất cả bài để thử nghiệm | Claude |
+| 2026-12-06 | app v1.7.0 — Lộ trình HSK2: 12 bài, 151 từ, ngữ pháp + bài khóa + video; dữ liệu nét 354 chữ | Claude + Tung |

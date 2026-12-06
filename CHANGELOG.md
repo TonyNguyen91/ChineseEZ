@@ -1,5 +1,13 @@
 # Changelog — ChineseEZ
 
+## [1.7.0] — 2026-12-06
+- **Lộ trình HSK2:** thêm 4 chương (HSK2 · Phần 1–4), 12 bài, 151 từ mới của HSK2 (không lặp từ HSK1), nối tiếp sau HSK1 trên bản đồ. Chủ đề hướng công việc: một ngày làm việc, gia đình, sức khỏe, hỏi đường, đi công tác, màu sắc & thời tiết, gọi món, mua bán, so sánh, ở công ty, lớp học & kỳ thi, lý do & mong muốn.
+- Mỗi bài đủ 6 phần như HSK1: Từ vựng 1–2 (kèm câu ví dụ), Ngữ pháp (12 điểm ngữ pháp HSK2: 正在/已经…了, 离/往, 从…到…, 比, 过, 得, 让/给, 别, 因为…所以…, 虽然…但是…), Bài khóa (hội thoại với Lý Na, quản lý Vương, nhân viên khách sạn/nhà hàng), Kiểm tra, Luyện nói.
+- Video bài giảng cho 12 bài mới (sinh bằng `tools/gen-videos.js`, tổng 30 bài).
+- Luyện viết: dữ liệu nét mở rộng từ 182 lên 354 chữ (đủ mọi chữ trong khóa học).
+- Huy hiệu cấp độ hiện **L2** khi đang học HSK2.
+- File mới: `js/data/course-hsk2.js`, `js/data/lessons-extra-hsk2.js` (đã thêm vào `index.html` và cache offline `sw.js`).
+
 ## [1.6.0] — 2026-12-06
 - **Chế độ nhà phát triển:** mở khóa tất cả bài học (kể cả tab Luyện nói dùng toàn bộ bài) để thử nghiệm. Bật: bấm 7 lần vào dòng "Phiên bản" ở tab Tôi, hoặc mở link có `?dev=1` (`?dev=0` để tắt). Cờ lưu riêng (`chineseez.dev`), không bị xuất/nhập/xóa cùng tiến độ; trang Học hiện nhãn tím, tab Tôi hiện "DEV" và nút tắt.
 

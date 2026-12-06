@@ -3,7 +3,7 @@
 ## Thông tin dự án
 - Repo: https://github.com/TonyNguyen91/ChineseEZ (nhánh `main`)
 - Mục tiêu: web app học tiếng Trung trên điện thoại (Chrome Android) theo kiểu SuperChinese, cho người Việt đi làm, học từ con số 0, mục tiêu giao tiếp công việc.
-- Phiên bản hiện tại: 1.6.0
+- Phiên bản hiện tại: 1.7.0
 - Thư mục local của Tung: `D:\Github\ChineseEZ`
 
 ## Quyết định đã chốt
@@ -40,6 +40,8 @@
 - `index.html` — khung app + thanh tab; nạp script theo thứ tự (data → tiện ích → app)
 - `css/style.css` — toàn bộ giao diện (biến màu ở `:root`, màu thanh điệu --t1..--t5)
 - `js/data/course.js` — dữ liệu khóa học `window.COURSE` (chapters → lessons → words/sentences)
+- `js/data/course-hsk2.js` — 4 chương HSK2 (h2a–h2d, bài h2l1–h2l12), `COURSE.chapters.push(...)`; nạp ngay sau course.js
+- `js/data/lessons-extra-hsk2.js` — icon/grammar/dialogue các bài HSK2, `Object.assign(LESSON_EXTRA, …)`
 - `js/data/lessons-extra.js` — `LESSON_EXTRA` (icon, màu, grammar, dialogue theo id bài), `SPEAKERS`, `CourseUtil.parts(lesson)` / `flatLessons()`
 - `img/landscape.svg` — nền phong cảnh lộ trình (lặp dọc)
 - `js/pinyin.js` — tách dấu thanh, số thanh, đặt dấu thanh, `syllables()` tách âm tiết
@@ -72,3 +74,4 @@
 - Không tài khoản/đăng nhập, không bảng xếp hạng, không push notification trong MVP.
 
 - [2026-12-06] v1.6.0: chế độ nhà phát triển (7 lần chạm dòng Phiên bản hoặc ?dev=1) mở khóa hết bài để thử nghiệm; cờ lưu riêng key `chineseez.dev`, không nằm trong tiến độ.
+- [2026-12-06] v1.7.0: HSK2 = 151 từ mới (bộ HSK 2.0, bỏ từ đã có ở HSK1), 12 bài/4 chương theo chủ đề công việc; dữ liệu nét strokes.js sinh lại từ gói npm hanzi-writer-data cho mọi chữ trong course (354 chữ). Thêm bài mới: thêm dữ liệu + chạy `node tools/gen-videos.js` + sinh lại strokes.

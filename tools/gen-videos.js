@@ -1,7 +1,7 @@
 // Sinh lại js/data/videos.js từ dữ liệu bài: node tools/gen-videos.js  (GHI ĐÈ file — chỉ chạy khi chưa sửa tay kịch bản)
 global.window=global;
 const R=__dirname+'/../js/';
-require(R+'pinyin.js');require(R+'data/course.js');require(R+'data/lessons-extra.js');
+require(R+'pinyin.js');require(R+'data/course.js');require(R+'data/course-hsk2.js');require(R+'data/lessons-extra.js');require(R+'data/lessons-extra-hsk2.js');
 const P=window.Pinyin;
 const NAMES={li:'Lý Na',wang:'quản lý Vương',shop:'người bán hàng',minh:'Minh'};
 const out={};
