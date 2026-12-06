@@ -3,7 +3,7 @@
 ## Thông tin dự án
 - Repo: https://github.com/TonyNguyen91/ChineseEZ (nhánh `main`)
 - Mục tiêu: web app học tiếng Trung trên điện thoại (Chrome Android) theo kiểu SuperChinese, cho người Việt đi làm, học từ con số 0, mục tiêu giao tiếp công việc.
-- Phiên bản hiện tại: 0.2.0
+- Phiên bản hiện tại: 0.3.0
 - Thư mục local của Tung: `D:\Github\ChineseEZ`
 
 ## Quyết định đã chốt
@@ -36,6 +36,7 @@
 - `js/app.js` — `APP_VERSION`, điều hướng tab, trang chủ lộ trình, tab Tôi
 
 ## Lỗi đã gặp & cách sửa
+- [2026-12-06] Đáp án nhiễu trùng chữ Hán khác nghĩa ghi (vd 四 ở py5 và h1l3) → hàm `distractors` loại cả từ trùng `h`.
 - [2026-12-06] Push tag từ phiên cloud bị proxy git trả 403 — tag chỉ có ở máy cloud; push code bình thường. Tung tự push tag từ máy nhà hoặc tạo release trên GitHub.
 - [2026-12-06] scrollIntoView ở trang chủ làm mất phần đầu — chỉ cuộn khi bài tiếp theo nằm ngoài màn hình.
 

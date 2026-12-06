@@ -1,5 +1,9 @@
 # Changelog — ChineseEZ
 
+## [0.3.0] — 2026-12-06
+- Bổ sung toàn bộ HSK1: 149 từ, 13 bài theo chủ đề trong 4 phần (gia đình, đồng nghiệp, ngày tháng, giờ giấc, ăn uống, mua sắm, đi lại, văn phòng, học tập, thời tiết…), mỗi bài 3 câu sắp xếp.
+- Sửa lỗi: đáp án nhiễu có thể trùng chữ Hán với đáp án đúng (chữ xuất hiện ở cả bài Pinyin và HSK).
+
 ## [0.2.0] — 2026-12-06
 - Dựng khung app: thanh tab dưới (Học, Ôn tập, Luyện nói, Sổ từ, Tôi), giao diện tối ưu điện thoại.
 - Tab Học: bản đồ lộ trình theo chương, mở khóa bài lần lượt, hiển thị số sao.

@@ -20,10 +20,13 @@ window.LessonPlayer = (function () {
   }
 
   function distractors(word, n, key) {
+    // Loại cả từ trùng chữ Hán (cùng chữ ở bài Pinyin và bài HSK) để không có 2 đáp án đúng
     const own = new Set([word[key]]);
+    const ownH = new Set([word.h]);
     const pool = shuffle(allWords()).filter(w => {
-      if (own.has(w[key])) return false;
+      if (own.has(w[key]) || ownH.has(w.h)) return false;
       own.add(w[key]);
+      ownH.add(w.h);
       return true;
     });
     return pool.slice(0, n);

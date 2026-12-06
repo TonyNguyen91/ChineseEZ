@@ -1,5 +1,5 @@
 /* ChineseEZ — điều hướng & màn hình chính */
-const APP_VERSION = '0.2.0';
+const APP_VERSION = '0.3.0';
 
 (function () {
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -73,7 +73,6 @@ const APP_VERSION = '0.2.0';
               }).join('')}
             </div>
           </div>`).join('')}
-        <p class="muted center small">Các bài HSK1 tiếp theo sẽ được bổ sung dần.</p>
       </section>
       <footer class="app-foot">ChineseEZ v${APP_VERSION}</footer>`;
 

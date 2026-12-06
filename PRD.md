@@ -242,3 +242,4 @@
 | 2026-12-06 | v1.1 — mở rộng Feature 3 Luyện nói theo kiểu SuperChinese (chấm từng chữ, thanh điệu, ghi âm, shadowing, nhập vai hội thoại, tab riêng, lịch sử điểm) | Claude + Tung |
 | 2026-12-06 | v1.2 — thêm Feature 6 Nhân vật hoạt hình (Thầy Bảo Bảo gấu trúc, Minh, Lý Na, Vương) & video bài giảng hoạt hình dựng trong app; SHOULD đổi số thành 7–9 | Claude + Tung |
 | 2026-12-06 | app v0.2.0 — khung app, lộ trình, trình phát bài học (một phần Feature 1, 2, 6) | Claude |
+| 2026-12-06 | app v0.3.0 — đủ nội dung HSK1 (149 từ, 13 bài) — hoàn thành nội dung Feature 1 | Claude |
