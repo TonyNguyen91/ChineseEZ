@@ -1,5 +1,5 @@
 /* Service Worker — chạy offline. Khi đổi bản app: tăng VERSION (cùng số với file VERSION). */
-const VERSION = '1.5.0';
+const VERSION = '1.6.0';
 const CACHE = 'chineseez-' + VERSION;
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',

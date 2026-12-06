@@ -1,5 +1,5 @@
 /* ChineseEZ — điều hướng & màn hình chính */
-const APP_VERSION = '1.5.0';
+const APP_VERSION = '1.6.0';
 window.APP_VERSION = APP_VERSION;
 
 (function () {
@@ -12,6 +12,7 @@ window.APP_VERSION = APP_VERSION;
   function flatLessons() { return CourseUtil.flatLessons(); }
 
   function isUnlocked(lessonId) {
+    if (Store.dev()) return true; // chế độ nhà phát triển: mở hết
     const list = flatLessons();
     const i = list.findIndex(l => l.id === lessonId);
     if (i <= 0) return true;
@@ -107,6 +108,7 @@ window.APP_VERSION = APP_VERSION;
           </section>`;
         }).join('')}
         <footer class="app-foot">ChineseEZ v${APP_VERSION}</footer>
+        ${Store.dev() ? '<div class="dev-chip" id="devChip">🛠 Chế độ nhà phát triển — đã mở khóa tất cả bài</div>' : ''}
         <div class="dock">
           <button class="goal" id="dockGoal">
             ${Characters.panda(mins >= DAILY_GOAL ? 'happy' : 'normal', 40)}
@@ -118,6 +120,8 @@ window.APP_VERSION = APP_VERSION;
         </div>
       </div>`;
 
+    const dc = $('#devChip');
+    if (dc) dc.onclick = () => show('me');
     $('#dockReview').onclick = () => show('review');
     $('#dockGoal').onclick = () => toast(mins >= DAILY_GOAL ? 'Đã đạt mục tiêu hôm nay! 🎉' : `Hôm nay đã học ${mins} phút. Mục tiêu ${DAILY_GOAL} phút/ngày.`);
     scr.querySelectorAll('.node').forEach(n => {
@@ -285,8 +289,10 @@ window.APP_VERSION = APP_VERSION;
           <div class="row"><span>Giọng đọc tiếng Trung</span><b>${TTS.hasChinese ? 'Có ✓' : 'Chưa có'}</b></div>
           <div class="row"><span>Luyện nói (micro)</span><b>${Speech.support().ok ? 'Hỗ trợ ✓' : 'Chưa hỗ trợ'}</b></div>
           <div class="row"><span>Chạy offline</span><b>${'serviceWorker' in navigator && navigator.serviceWorker.controller ? 'Sẵn sàng ✓' : 'Chưa bật'}</b></div>
-          <div class="row"><span>Phiên bản</span><b>v${APP_VERSION}</b></div>
+          <div class="row" id="verRow"><span>Phiên bản</span><b>v${APP_VERSION}${Store.dev() ? ' · DEV' : ''}</b></div>
         </div>
+        ${Store.dev() ? `<div class="banner dev" style="margin:0">🛠 <b>Chế độ nhà phát triển đang bật.</b> Tất cả bài học được mở khóa, tab Luyện nói dùng toàn bộ bài. Tiến độ vẫn được ghi như bình thường.
+          <button class="btn ghost block" id="devOff" style="margin-top:10px">Tắt chế độ nhà phát triển</button></div>` : ''}
         ${Store.needsBackup() ? '<div class="banner warn" style="margin:0">Đã hơn 7 ngày bạn chưa sao lưu tiến độ. Bấm “Xuất tiến độ” để lưu file phòng khi đổi máy.</div>' : ''}
         <div class="card list">
           <div class="row"><span>Sao lưu gần nhất</span><b>${d.lastBackup ? new Date(d.lastBackup).toLocaleDateString('vi-VN') : 'Chưa có'}</b></div>
@@ -298,6 +304,22 @@ window.APP_VERSION = APP_VERSION;
         <button class="btn danger-ghost block" id="meReset">Xóa toàn bộ tiến độ</button>
       </section>
       <footer class="app-foot">ChineseEZ v${APP_VERSION}</footer>`;
+    let verTaps = 0, verTimer = null;
+    $('#verRow').onclick = () => {
+      if (Store.dev()) return;
+      verTaps++;
+      clearTimeout(verTimer);
+      verTimer = setTimeout(() => { verTaps = 0; }, 2000);
+      if (verTaps >= 7) {
+        Store.setDev(true);
+        toast('🛠 Đã bật chế độ nhà phát triển');
+        renderMe();
+      } else if (verTaps >= 4) {
+        toast(`Bấm thêm ${7 - verTaps} lần để bật chế độ nhà phát triển`);
+      }
+    };
+    const devOff = $('#devOff');
+    if (devOff) devOff.onclick = () => { Store.setDev(false); toast('Đã tắt chế độ nhà phát triển'); renderMe(); };
     $('#meTest').onclick = () => TTS.speak('你好，我是宝宝老师。');
     $('#meExport').onclick = () => {
       const blob = new Blob([Store.exportJSON()], { type: 'application/json' });
@@ -410,5 +432,11 @@ window.APP_VERSION = APP_VERSION;
     });
   }
 
+  // Link có ?dev=1 bật chế độ nhà phát triển, ?dev=0 tắt
+  try {
+    const q = new URLSearchParams(location.search).get('dev');
+    if (q === '1') Store.setDev(true);
+    else if (q === '0') Store.setDev(false);
+  } catch (e) { /* bỏ qua */ }
   show('learn');
 })();

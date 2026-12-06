@@ -259,3 +259,4 @@
 | 2026-12-06 | app v1.3.0 — Feature 9 Sổ từ vựng & tra cứu | Claude |
 | 2026-12-06 | app v1.4.0 — Feature 7 Luyện viết chữ Hán (không dùng thư viện Hanzi Writer; chỉ dùng dữ liệu nét hanzi-writer-data, Arphic Public License — Tung duyệt/loại bỏ) | Claude |
 | 2026-12-06 | app v1.5.0 — PWA: manifest, service worker, offline, báo bản mới | Claude |
+| 2026-12-06 | app v1.6.0 — Chế độ nhà phát triển: mở khóa tất cả bài để thử nghiệm | Claude |

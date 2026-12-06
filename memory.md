@@ -3,7 +3,7 @@
 ## Thông tin dự án
 - Repo: https://github.com/TonyNguyen91/ChineseEZ (nhánh `main`)
 - Mục tiêu: web app học tiếng Trung trên điện thoại (Chrome Android) theo kiểu SuperChinese, cho người Việt đi làm, học từ con số 0, mục tiêu giao tiếp công việc.
-- Phiên bản hiện tại: 1.5.0
+- Phiên bản hiện tại: 1.6.0
 - Thư mục local của Tung: `D:\Github\ChineseEZ`
 
 ## Quyết định đã chốt
@@ -70,3 +70,5 @@
 - Không dùng nội dung/nhân vật/âm thanh/logo của SuperChinese.
 - Không dùng dịch vụ trả phí (chấm phát âm, TTS, AI) trong MVP.
 - Không tài khoản/đăng nhập, không bảng xếp hạng, không push notification trong MVP.
+
+- [2026-12-06] v1.6.0: chế độ nhà phát triển (7 lần chạm dòng Phiên bản hoặc ?dev=1) mở khóa hết bài để thử nghiệm; cờ lưu riêng key `chineseez.dev`, không nằm trong tiến độ.

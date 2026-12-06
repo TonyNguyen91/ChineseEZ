@@ -226,8 +226,17 @@ window.Store = (function () {
     return Date.now() - since > 7 * DAY;
   }
 
+  /* Chế độ nhà phát triển: cờ lưu riêng, không nằm trong tiến độ (không bị xuất/nhập/xóa cùng tiến độ) */
+  const DEV_KEY = 'chineseez.dev';
+  function dev() { try { return localStorage.getItem(DEV_KEY) === '1'; } catch (e) { return false; } }
+  function setDev(on) {
+    try { if (on) localStorage.setItem(DEV_KEY, '1'); else localStorage.removeItem(DEV_KEY); } catch (e) { /* bị chặn */ }
+    window.dispatchEvent(new Event('dev-change'));
+  }
+
   return {
     get data() { return data; },
+    dev, setDev,
     lesson, isDone, part, finishPart, save,
     addStudy, todayMinutes, streak,
     reviewWord, dueWords, weakWords, previewInterval,

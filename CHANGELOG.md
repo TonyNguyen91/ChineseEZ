@@ -1,5 +1,8 @@
 # Changelog — ChineseEZ
 
+## [1.6.0] — 2026-12-06
+- **Chế độ nhà phát triển:** mở khóa tất cả bài học (kể cả tab Luyện nói dùng toàn bộ bài) để thử nghiệm. Bật: bấm 7 lần vào dòng "Phiên bản" ở tab Tôi, hoặc mở link có `?dev=1` (`?dev=0` để tắt). Cờ lưu riêng (`chineseez.dev`), không bị xuất/nhập/xóa cùng tiến độ; trang Học hiện nhãn tím, tab Tôi hiện "DEV" và nút tắt.
+
 ## [1.5.0] — 2026-12-06
 - **PWA:** `manifest.webmanifest`, biểu tượng app (192/512/maskable), `sw.js` lưu toàn bộ file để chạy offline; có bản mới thì hiện thanh "Có bản mới — tải lại". Tab Tôi hiện trạng thái offline và micro.
 

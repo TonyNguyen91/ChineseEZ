@@ -321,7 +321,7 @@ window.Speak = (function () {
 
   /* ---------- Tab Luyện nói ---------- */
   function learnedLessons() {
-    return CourseUtil.flatLessons().filter(l => Store.lesson(l.id));
+    return CourseUtil.flatLessons().filter(l => Store.dev() || Store.lesson(l.id));
   }
 
   function renderTab(refresh) {
