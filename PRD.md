@@ -37,6 +37,9 @@
 - ✅ Màn hình chính hiển thị các chương (Pinyin, HSK1 theo chủ đề) và danh sách bài trong mỗi chương.
 - ✅ Bài đầu tiên mở sẵn; hoàn thành bài trước thì mở khóa bài sau.
 - ✅ Mỗi bài hiển thị trạng thái: khóa / đang học / đã xong (kèm số sao 0–3 theo điểm).
+- ✅ **Giao diện kiểu SuperChinese (từ v1.0.0):** nền tối xanh rêu với tranh phong cảnh núi sông (vẽ SVG riêng), các bài là vòng tròn lớn có hình minh họa, nối bằng đường uốn lượn.
+- ✅ Thanh trên cùng: huy hiệu cấp độ (PY / L1), huy chương theo XP (Đồng / Bạc / Vàng), chuỗi ngày học 🔥.
+- ✅ Thanh dưới bản đồ: mục tiêu ngày "X/15 phút" (đếm thời gian học thật trong bài & ôn tập) + nút Ôn tập lớn có số từ đến hạn.
 - ✅ Nội dung: chương Pinyin (thanh mẫu, vận mẫu, 4 thanh điệu + thanh nhẹ) + toàn bộ ~150 từ HSK1 chia thành các bài theo chủ đề (chào hỏi, số đếm, thời gian, gia đình, công việc, mua sắm…).
 - ❌ Không làm HSK2 trở lên trong MVP.
 
@@ -44,6 +47,10 @@
 **Story:** Là người học, tôi muốn mỗi bài ngắn (~5 phút) gồm học từ mới, câu mẫu và bài tập đa dạng, để nhớ lâu mà không chán.
 
 **Done khi:**
+- ✅ **Trang chi tiết bài (kiểu SuperChinese, từ v1.0.0):** bấm vào bài mở danh sách các phần, mỗi phần có % kết quả và dấu ✓ khi xong:
+  - Bài HSK1: **Từ vựng 1**, **Từ vựng 2** (chia đôi từ của bài), **Ngữ pháp** (Thầy Bảo Bảo giải thích 1 điểm ngữ pháp + công thức + ví dụ + bài tập sắp câu), **Bài khóa** (hội thoại Minh – Lý Na/Vương theo chủ đề, nghe từng câu, bật/tắt pinyin & dịch, câu hỏi hiểu bài), **Bài kiểm tra** (tổng hợp cả bài), **Luyện nói** (làm cùng Feature 3).
+  - Bài Pinyin: **Học âm & thanh điệu**, **Bài kiểm tra**.
+  - Bài được tính hoàn thành (mở khóa bài sau) khi xong tất cả các phần trừ Luyện nói.
 - ✅ Phần học: thẻ từ (chữ Hán, pinyin có dấu thanh, nghĩa tiếng Việt, câu ví dụ), bấm để nghe phát âm.
 - ✅ Các dạng bài tập: nghe → chọn nghĩa; nhìn chữ → chọn pinyin/nghĩa; ghép cặp (chữ ↔ nghĩa); sắp xếp từ thành câu; chọn thanh điệu đúng (chương Pinyin).
 - ✅ Thanh tiến độ trong bài, phản hồi đúng/sai ngay (màu + âm báo), hiện đáp án đúng khi sai.
@@ -245,3 +252,4 @@
 | 2026-12-06 | app v0.3.0 — đủ nội dung HSK1 (149 từ, 13 bài) — hoàn thành nội dung Feature 1 | Claude |
 | 2026-12-06 | app v0.4.0 — Feature 4 Ôn tập thông minh hoàn thành | Claude |
 | 2026-12-06 | app v0.5.0 — Feature 5 Sao lưu tiến độ hoàn thành | Claude |
+| 2026-12-06 | v1.3 — giao diện kiểu SuperChinese: lộ trình nền phong cảnh tối, thanh trên (cấp độ, huy chương, chuỗi ngày), mục tiêu ngày 15 phút, trang chi tiết bài 6 phần (Từ vựng 1-2, Ngữ pháp, Bài khóa, Kiểm tra, Luyện nói) | Claude + Tung |
