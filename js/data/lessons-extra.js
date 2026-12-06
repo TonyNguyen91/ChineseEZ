@@ -315,7 +315,7 @@ window.CourseUtil = {
     if (ex.grammar) list.push({ id: 'gr', kind: 'grammar', title: 'Ngữ pháp', sub: ex.grammar.title, words: [], required: true });
     if (ex.dialogue) list.push({ id: 'dl', kind: 'dialogue', title: 'Bài khóa', sub: 'Hội thoại: ' + lesson.title.toLowerCase(), words: [], required: true });
     list.push({ id: 'test', kind: 'test', title: 'Bài kiểm tra', sub: 'Củng cố kiến thức đã học', words, required: true });
-    list.push({ id: 'sp', kind: 'speak', title: 'Luyện nói', sub: 'Đọc to, chấm điểm phát âm', words, required: false, soon: true });
+    list.push({ id: 'sp', kind: 'speak', title: 'Luyện nói', sub: 'Đọc to, chấm điểm phát âm', words, required: false });
     return list;
   },
   extra(id) { return window.LESSON_EXTRA[id] || {}; },

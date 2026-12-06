@@ -421,3 +421,169 @@ body.in-lesson #tabbar { display: none; }
 }
 .toast.bad { background: var(--bad); color: #fff; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* =====================================================================
+   v1.1–1.5: Luyện nói, video bài giảng, Sổ từ, luyện viết, PWA
+   ===================================================================== */
+
+/* ---------- Luyện nói ---------- */
+.speak-home, .words-home { padding: 0 16px 24px; display: flex; flex-direction: column; gap: 12px; }
+.section-h { font-weight: 800; font-size: 17px; margin: 8px 2px 0; }
+.mode-card {
+  display: flex; align-items: center; gap: 14px; text-align: left; width: 100%;
+  background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 14px 16px;
+}
+.mode-card:disabled { opacity: .45; }
+.mode-card:active:not(:disabled) { transform: translateY(2px); }
+.mode-card b { display: block; font-size: 17px; }
+.mode-card small { display: block; color: var(--muted); font-size: 13px; margin-top: 2px; }
+.mode-ico { font-size: 28px; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; background: var(--card-2); border-radius: 12px; flex: none; }
+.chart7 { padding: 12px 14px; }
+.chart7-title { font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+.bars { display: flex; align-items: flex-end; justify-content: space-between; height: 118px; gap: 6px; }
+.bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 3px; height: 100%; }
+.bar { width: 100%; max-width: 28px; border-radius: 6px 6px 2px 2px; background: var(--orange); }
+.bar[data-has="0"] { background: var(--line); }
+.bar-val { font-size: 11px; color: var(--ink); min-height: 14px; }
+.bar-day { font-size: 11px; color: var(--muted); }
+.weak-list { padding: 4px 14px; }
+.weak-row { display: flex; align-items: center; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); }
+.weak-row:last-child { border-bottom: 0; }
+.weak-row .hz { font-size: 22px; min-width: 56px; }
+.weak-row .py { flex: 1; color: var(--muted); }
+.good { color: var(--green); }
+.mid { color: var(--orange); }
+.low { color: var(--bad); }
+
+.speak .lesson-body { padding-bottom: 12px; }
+.sp-card { text-align: center; }
+.sp-card .py { font-size: 18px; color: var(--blue); }
+.sp-card .hz.big { font-size: 46px; letter-spacing: 4px; margin: 6px 0; }
+.sp-card .vi { color: var(--muted); }
+.sp-role { display: flex; align-items: center; justify-content: center; gap: 8px; margin-bottom: 8px; }
+.sp-line { text-align: center; }
+.sp-line .hz { font-size: 26px; margin: 4px 0; }
+.sp-actor { display: flex; justify-content: center; margin: 6px 0 14px; }
+.sp-context { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; opacity: .85; }
+.sp-ctx { display: flex; align-items: center; gap: 8px; padding: 6px 10px; border-radius: 12px; background: var(--card); max-width: 88%; border: 2px solid transparent; }
+.sp-ctx.right { align-self: flex-end; background: #24412F; flex-direction: row-reverse; }
+.sp-ctx.active { border-color: var(--orange); }
+.sp-ctx .hz { font-size: 17px; }
+.sp-ctx-ava { display: flex; flex: none; }
+.sp-replay { display: flex; flex-direction: column; gap: 6px; width: 100%; margin-top: 12px; }
+.sp-res { margin-top: 14px; display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center; }
+.sp-score { width: 96px; height: 96px; border-radius: 50%; border: 6px solid currentColor; display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1; }
+.sp-score b { font-size: 34px; }
+.sp-score span { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.sp-chars { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.zc2 { display: flex; flex-direction: column; align-items: center; padding: 4px 10px; min-width: 46px; border-radius: 12px; border: 2px solid transparent; background: var(--card-2); }
+.zc2 .hz { font-size: 30px; line-height: 1.2; }
+.zc2 .py2 { font-size: 12px; color: var(--muted); min-height: 15px; }
+.zc2.ok { border-color: var(--green); background: var(--green-bg); }
+.zc2.ok .hz { color: var(--green); }
+.zc2.near { border-color: var(--gold); background: rgba(255, 200, 61, .14); }
+.zc2.near .hz { color: var(--gold); }
+.zc2.bad { border-color: var(--bad); background: var(--bad-bg); }
+.zc2.bad .hz { color: var(--bad); }
+.pitch-chart { background: var(--card-2); border-radius: 12px; max-width: 320px; }
+.sp-chart-title { display: flex; align-items: center; gap: 6px; }
+.dot { display: inline-block; width: 18px; height: 0; border-top: 3px solid var(--orange); vertical-align: middle; }
+.dot.dash { border-top: 3px dotted #9CA29E; }
+.sp-tips { margin: 0; padding: 0 0 0 18px; text-align: left; font-size: 14px; color: #FFE29A; align-self: stretch; }
+.sp-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.sp-hint { min-height: 34px; }
+.mic-wrap { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.mic-note { font-size: 13px; color: var(--muted); text-align: center; min-height: 18px; }
+.mic-btn {
+  width: 72px; height: 72px; border-radius: 50%; font-size: 30px; color: #fff;
+  background: var(--orange); box-shadow: 0 5px 0 var(--orange-dark);
+}
+.mic-btn.rec { background: var(--bad); box-shadow: 0 0 0 0 rgba(255, 90, 95, .6); animation: micpulse 1.1s infinite; font-size: 26px; }
+@keyframes micpulse { 0% { box-shadow: 0 0 0 0 rgba(255, 90, 95, .55); } 100% { box-shadow: 0 0 0 22px rgba(255, 90, 95, 0); } }
+.link-btn { color: var(--muted); font-size: 13px; text-decoration: underline; padding: 4px 8px; }
+.counter { font-size: 13px; color: var(--muted); min-width: 36px; text-align: right; }
+
+/* ---------- Nhân vật hoạt hình, khẩu hình ---------- */
+.talking .mouth, .avatar .mouth, .panda .mouth { transform-box: fill-box; transform-origin: center; }
+.talking .mouth { animation: mouthflap .24s ease-in-out infinite alternate; }
+@keyframes mouthflap { from { transform: scaleY(.25); } to { transform: scaleY(1.15); } }
+.talking > svg { animation: bob .5s ease-in-out infinite alternate; }
+@keyframes bob { from { transform: translateY(0); } to { transform: translateY(-3px); } }
+
+/* ---------- Video bài giảng ---------- */
+.video { display: flex; flex-direction: column; min-height: 100%; background: #111312; }
+.video-top { display: flex; align-items: center; gap: 10px; padding: 10px 12px; }
+.video-title { flex: 1; font-weight: 800; font-size: 16px; }
+.video-title small { font-weight: 500; color: var(--muted); }
+.stage { position: relative; height: 270px; margin: 0 12px; border-radius: 20px; overflow: hidden; display: flex; align-items: flex-end; justify-content: space-around; padding: 0 10px 22px; }
+.stage-floor { position: absolute; left: 0; right: 0; bottom: 0; height: 46px; background: rgba(0, 0, 0, .22); }
+.actor { position: relative; display: flex; flex-direction: column; align-items: center; z-index: 1; transition: transform .3s; }
+.actor.talking { transform: scale(1.06); }
+.actor-name { margin-top: 2px; font-size: 12px; font-weight: 700; background: rgba(0, 0, 0, .45); padding: 2px 10px; border-radius: 10px; }
+.actor.center { margin: 0 auto; }
+.video-sub { margin: 12px 12px 0; padding: 12px 14px; min-height: 120px; background: var(--card); border-radius: 16px; text-align: center; }
+.video-sub.hidden { visibility: hidden; }
+.sub-who { font-size: 12px; font-weight: 800; color: var(--orange); text-transform: uppercase; letter-spacing: .3px; margin-bottom: 2px; }
+.sub-h { font-size: 32px; }
+.sub-p { font-size: 17px; color: var(--blue); }
+.sub-v { font-size: 15px; color: var(--muted); }
+.sub-line { font-size: 16px; line-height: 1.4; margin-top: 4px; }
+.video-dots { display: flex; justify-content: center; gap: 8px; margin: 12px 0 4px; }
+.video-dots i { width: 28px; height: 6px; border-radius: 3px; background: var(--line); cursor: pointer; }
+.video-dots i.done { background: var(--green); }
+.video-dots i.cur { background: var(--orange); }
+.video-ctl { display: flex; align-items: center; justify-content: center; gap: 12px; padding: 12px 16px calc(18px + env(safe-area-inset-bottom)); margin-top: auto; flex-wrap: wrap; }
+.vc { width: 48px; height: 48px; border-radius: 50%; background: var(--card); font-size: 18px; border: 2px solid var(--line); }
+.vc.main { width: 64px; height: 64px; background: var(--orange); border: 0; font-size: 24px; box-shadow: 0 4px 0 var(--orange-dark); }
+.vc.txt { font-size: 14px; font-weight: 800; color: var(--muted); }
+.vc.txt.on { color: var(--green); border-color: var(--green); }
+.video-ctl .btn { flex-basis: 100%; }
+.video-end { display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100%; background: linear-gradient(#3F6B5A, #2F5446); }
+.video-end h3 { margin: 6px 0 0; }
+
+/* ---------- Sổ từ ---------- */
+.search input {
+  width: 100%; height: 48px; border-radius: 14px; border: 2px solid var(--line); background: var(--card);
+  color: var(--ink); font-size: 16px; padding: 0 14px; outline: none;
+}
+.search input:focus { border-color: var(--blue); }
+.filters { display: flex; gap: 8px; flex-wrap: wrap; }
+.filters .pill { cursor: pointer; }
+.word-row { display: flex; align-items: center; background: var(--card); border-radius: 14px; margin-bottom: 8px; }
+.wr-main { flex: 1; display: flex; align-items: center; gap: 14px; padding: 10px 14px; text-align: left; min-width: 0; }
+.wr-main .hz { font-size: 28px; min-width: 62px; }
+.wr-txt { display: flex; flex-direction: column; min-width: 0; flex: 1; }
+.wr-txt .py { color: var(--blue); font-weight: 600; }
+.wr-txt .vi { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wr-score { font-style: normal; font-size: 12px; font-weight: 700; }
+.star { font-size: 26px; padding: 8px 14px; color: var(--muted); }
+.star.on { color: var(--gold); }
+
+/* ---------- Cửa sổ nổi (chi tiết từ, luyện viết) ---------- */
+.modal { position: absolute; inset: 0; z-index: 80; background: rgba(0, 0, 0, .6); display: flex; align-items: flex-end; }
+.modal-card { width: 100%; max-height: 92%; overflow-y: auto; background: var(--bg); border-radius: 24px 24px 0 0; padding: 14px 16px calc(18px + env(safe-area-inset-bottom)); }
+.modal-top { display: flex; align-items: flex-start; justify-content: space-between; margin-bottom: 8px; }
+.modal-top .hz { font-size: 26px; }
+.wd-btns { display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
+.wd-btns .btn + .btn { margin-top: 0; }
+.writer .modal-card { text-align: center; }
+.wr-tabs { display: flex; gap: 8px; justify-content: center; margin-bottom: 8px; }
+.wr-tab { width: 46px; height: 46px; border-radius: 12px; background: var(--card); font-size: 24px; border: 2px solid var(--line); }
+.wr-tab.on { border-color: var(--orange); }
+.wr-box { width: min(86vw, 330px); margin: 0 auto; aspect-ratio: 1; background: #17191A; border-radius: 16px; overflow: hidden; }
+.wr-box svg { display: block; width: 100%; height: 100%; }
+.wr-loading { padding: 80px 20px; }
+.wr-info { min-height: 40px; margin: 10px 4px 6px; font-size: 14px; }
+.wr-btns { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.write-btn { margin-top: 14px; cursor: pointer; }
+.pill.on { color: var(--ink); border-color: var(--green); }
+
+/* ---------- PWA ---------- */
+.upd-bar { position: absolute; left: 12px; right: 12px; top: 10px; z-index: 120; background: var(--orange); color: #fff; padding: 10px 14px; border-radius: 14px; font-weight: 700; text-align: center; }
+.upd-bar button { color: #fff; text-decoration: underline; font-weight: 800; }
+
+/* ---------- Ăn mừng ---------- */
+.confetti { position: absolute; left: 0; right: 0; top: 0; height: 100%; pointer-events: none; overflow: hidden; }
+.confetti i { position: absolute; top: -16px; width: 9px; height: 15px; border-radius: 2px; animation: confall 2.6s ease-in forwards; }
+@keyframes confall { to { transform: translateY(110vh) rotate(540deg); opacity: .9; } }
+.result { position: relative; }

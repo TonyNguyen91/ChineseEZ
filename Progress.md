@@ -1,5 +1,30 @@
 # Progress — ChineseEZ
 
+## Phiên 2026-12-06 21:00 — v1.5.0 (bàn giao)
+### ✅ Đã làm
+- v1.1.0 Luyện nói chấm điểm: nhận dạng zh-CN + ghi âm + đo thanh điệu, chấm từng chữ (xanh/vàng/đỏ), biểu đồ thanh điệu, nghe lại/so sánh, đọc to từ, nói theo câu, nhập vai hội thoại (bạn là Minh), phần Luyện nói trong bài + tab Luyện nói (điểm 7 ngày, từ yếu).
+- v1.2.0 Nhân vật có biểu cảm + khẩu hình; video bài giảng hoạt hình cho 18 bài (tự phát lần đầu, xem lại ở đầu trang bài); nhân vật phản hồi bài tập, pháo giấy khi ≥ 90%.
+- v1.3.0 Sổ từ vựng: tìm chữ Hán/pinyin không dấu/nghĩa Việt, ⭐, chi tiết từ.
+- v1.4.0 Luyện viết chữ Hán: xem thứ tự nét, tập viết chấm từng nét (182 chữ).
+- v1.5.0 PWA: manifest, service worker (offline), icon, báo "Có bản mới".
+- Test tự động (Playwright, 390×844, micro giả lập): luyện nói đúng/sai, nhập vai, Sổ từ, viết đủ 9 nét, video 5 cảnh, nhập/xuất sao lưu, chuyển dữ liệu v1→v3, offline — không lỗi JS.
+### 🔄 Đang dở
+- Chưa commit/push: phiên này không có shell trên máy Tung. File đã ghi vào `D:\Github\ChineseEZ` (thư mục chưa phải git repo; xem ghi chú).
+### 🐞 Lỗi còn tồn
+- Chưa thử trên điện thoại thật: micro (nhận dạng + ghi âm dùng chung micro trên Chrome Android), giọng đọc vi-VN/zh-CN, hình dạng video/khẩu hình, độ chính xác chấm thanh điệu.
+- Tag v0.1.0 → v1.5.0 chưa lên GitHub.
+- Dữ liệu nét lấy từ hanzi-writer-data (Arphic Public License) — chờ Tung đồng ý.
+### ➡️ Bước tiếp theo
+1. Tung commit/push v1.5.0 (xem ghi chú), chờ GitHub Pages cập nhật, mở trên điện thoại thử Luyện nói + video + cài PWA.
+2. Gửi góp ý: điểm chấm có quá khắt/dễ không (ngưỡng ở `js/speech.js`: TOL tone `22`, `45`, `PASS 60`), video/nhân vật, bố cục.
+3. Nội dung nhóm "Giao tiếp công việc / nhà máy" (NICE TO HAVE: khuôn mẫu, bản vẽ, kiểm hàng, báo giá, họp…).
+4. HSK2, chế độ sáng, MP3 thu sẵn thay giọng máy.
+### 📝 Ghi chú cho phiên sau
+- Test: `python3 -m http.server 8765` trong repo; script Playwright ở `/home/claude/test` (t1–t4.py, ngoài repo). Micro giả lập qua `window.__SPEECH_MOCK = { listen() → Promise<{text, alts, frames}> }`.
+- Mỗi lần phát hành: đổi `VERSION`, `APP_VERSION` (js/app.js), `VERSION` trong `sw.js`, thêm file mới vào `FILES` của `sw.js`.
+- Cách đưa lên GitHub từ máy nhà (thư mục `D:\Github\ChineseEZ` chưa phải repo): clone repo mới `git clone https://github.com/TonyNguyen91/ChineseEZ` vào thư mục khác, chép toàn bộ nội dung `D:\Github\ChineseEZ` (trừ thư mục `ChineseEZ` lồng bên trong, `Claude outputs`, `PRD-template.md` nếu không muốn) đè lên, rồi `git add -A`, commit theo từng mốc v1.1.0 … v1.5.0 (hoặc một commit `feat: luyện nói, video, sổ từ, luyện viết, PWA (v 1.5.0)`), `git tag v1.5.0`, `git push && git push --tags`.
+- Sinh lại kịch bản video: `node tools/gen-videos.js` (ghi đè `js/data/videos.js`).
+
 ## Phiên 2026-12-06 19:40 — v1.0.0 (bàn giao)
 ### ✅ Đã làm
 - GitHub Pages đã bật: https://tonynguyen91.github.io/ChineseEZ/

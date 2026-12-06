@@ -42,6 +42,40 @@ window.Pinyin = (function () {
     return base.slice(0, idx) + table[base[idx]][t - 1] + base.slice(idx + 1);
   }
 
+
+  /* Tách chuỗi pinyin thành các âm tiết: "Wǒ shì Yuènán rén." → ["Wǒ","shì","Yuè","nán","rén"] */
+  const INITIALS = ['zh', 'ch', 'sh', 'b', 'p', 'm', 'f', 'd', 't', 'n', 'l', 'g', 'k', 'h', 'j', 'q', 'x', 'r', 'z', 'c', 's', 'y', 'w'];
+  const FINALS = new Set(('a o e ai ei ao ou an en ang eng ong er i ia ie iao iu ian in iang ing iong ' +
+    'u ua uo uai ui uan un uang ueng ue').split(' '));
+  function validSyl(b) {
+    if (FINALS.has(b)) return true;
+    for (const ini of INITIALS) {
+      if (b.length > ini.length && b.startsWith(ini) && FINALS.has(b.slice(ini.length))) return true;
+    }
+    return false;
+  }
+  function parse(s) {
+    if (!s) return [];
+    const base = strip(s.toLowerCase()).replace(/ü/g, 'u');
+    for (let len = Math.min(base.length, 6); len >= 1; len--) {
+      if (validSyl(base.slice(0, len))) {
+        const rest = parse(s.slice(len));
+        if (rest) return [s.slice(0, len), ...rest];
+      }
+    }
+    return null;
+  }
+  function syllables(text) {
+    const out = [];
+    String(text).normalize('NFC').split(/[^A-Za-z\u00C0-\u024F']+/).forEach(chunk => {
+      chunk.split("'").forEach(piece => {
+        if (!piece) return;
+        (parse(piece) || [piece]).forEach(s => out.push(s));
+      });
+    });
+    return out;
+  }
+
   const TONE_NAMES = { 1: 'Thanh 1 ˉ (ngang)', 2: 'Thanh 2 ˊ (lên)', 3: 'Thanh 3 ˇ (xuống-lên)', 4: 'Thanh 4 ˋ (xuống)', 5: 'Thanh nhẹ' };
 
   /* So sánh không dấu, không phân biệt hoa thường (dùng cho tìm kiếm) */
@@ -49,5 +83,5 @@ window.Pinyin = (function () {
     return strip(s).replace(/ü/g, 'u').replace(/[^a-z]/gi, '').toLowerCase();
   }
 
-  return { tone, strip, withTone, loose, TONE_NAMES };
+  return { tone, strip, withTone, loose, syllables, TONE_NAMES };
 })();

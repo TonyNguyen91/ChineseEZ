@@ -179,7 +179,7 @@ window.LessonPlayer = (function () {
     foot.className = 'lesson-foot ' + (ok ? 'ok' : 'bad');
     foot.innerHTML = `
       <div class="feedback">
-        <div class="fb-avatar">${Characters.panda(ok ? 'happy' : 'sad', 56)}</div>
+        <div class="fb-avatar">${Characters.panda(ok ? (S.correct > 0 && S.correct % 4 === 0 ? 'praise' : 'happy') : 'encourage', 56)}</div>
         <div class="fb-text">
           <strong>${ok ? Characters.cheer() : Characters.encourage()}</strong>
           ${!ok && correctText ? `<div class="fb-answer">Đáp án: ${correctText}</div>` : ''}
@@ -278,6 +278,7 @@ window.LessonPlayer = (function () {
           ${isPy ? `<div class="tone-tag t${t}">${Pinyin.TONE_NAMES[t]}</div>` : ''}
           <div class="vi">${esc(w.v)}</div>
           ${speakerBtns(w.say || w.h)}
+          ${[...w.h].some(c => c >= '\u4e00' && c <= '\u9fff') ? '<button class="pill write-btn" id="lsWrite">✍️ Tập viết</button>' : ''}
         </div>
         ${w.ex ? `
         <div class="card example">
@@ -288,6 +289,8 @@ window.LessonPlayer = (function () {
           <button class="speaker sm" data-say="${esc(w.ex.h)}">🔊</button>
         </div>` : ''}`;
       bindSpeakers(body);
+      const wb = $('#lsWrite');
+      if (wb) wb.onclick = () => Writer.open(w, {});
       TTS.speak(w.say || w.h);
       foot.innerHTML = '<button class="btn primary block" id="lsNext">Tiếp tục</button>';
       $('#lsNext').onclick = next;
@@ -548,7 +551,8 @@ window.LessonPlayer = (function () {
     const scr = $('#screen');
     scr.innerHTML = `
       <div class="result">
-        ${Characters.panda('happy', 130)}
+        ${pct >= 90 ? '<div class="confetti" aria-hidden="true">' + Array.from({ length: 18 }, (_, i) => `<i style="left:${(i * 37) % 100}%;animation-delay:${(i % 6) * .15}s;background:${['#FF9F1C', '#2ECC71', '#4FA8FF', '#FF5A5F', '#FFC83D'][i % 5]}"></i>`).join('') + '</div>' : ''}
+        ${Characters.panda(pct >= 90 ? 'praise' : 'happy', 130)}
         <h2>${res.completedNow ? 'Hoàn thành bài học!' : 'Hoàn thành!'}</h2>
         <p class="muted">${esc(lesson.title)} · ${esc(part.title)}</p>
         ${res.completedNow ? `<div class="stars">${[1, 2, 3].map(i => `<span class="${i <= rec.stars ? 'on' : ''}">★</span>`).join('')}</div>` : ''}

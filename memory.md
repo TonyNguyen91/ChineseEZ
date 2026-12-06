@@ -3,12 +3,12 @@
 ## Thông tin dự án
 - Repo: https://github.com/TonyNguyen91/ChineseEZ (nhánh `main`)
 - Mục tiêu: web app học tiếng Trung trên điện thoại (Chrome Android) theo kiểu SuperChinese, cho người Việt đi làm, học từ con số 0, mục tiêu giao tiếp công việc.
-- Phiên bản hiện tại: 1.0.0
+- Phiên bản hiện tại: 1.5.0
 - Thư mục local của Tung: `D:\Github\ChineseEZ`
 
 ## Quyết định đã chốt
 - [2026-12-06] v1.0.0 giao diện tối kiểu SuperChinese: nền xanh rêu `--map #4C7866`, điểm nhấn cam `--orange #FF9F1C`, xanh lá `--green #2ECC71` — Tung chọn theo ảnh SuperChinese.
-- [2026-12-06] Mỗi bài HSK1 gồm: Từ vựng 1, Từ vựng 2, Ngữ pháp, Bài khóa, Bài kiểm tra (bắt buộc) + Luyện nói (không bắt buộc, chờ Feature 3). Bài Pinyin: Học âm + Kiểm tra. Bài xong khi đủ phần bắt buộc → mở bài sau.
+- [2026-12-06] Mỗi bài HSK1 gồm: Từ vựng 1, Từ vựng 2, Ngữ pháp, Bài khóa, Bài kiểm tra (bắt buộc) + Luyện nói (không bắt buộc, làm ở v1.1.0). Bài Pinyin: Học âm + Kiểm tra. Bài xong khi đủ phần bắt buộc → mở bài sau.
 - [2026-12-06] Store v2: `lessons[id] = { parts: {partId: {pct,count,last}}, done, stars, best }`, `daily[YYYY-MM-DD] = giây học`; tự migrate từ v1.
 - [2026-12-06] Chuỗi ngày tính ngày có ≥ 1 phút học; mục tiêu ngày 15 phút.
 - [2026-12-06] SRS: Quên → 10 phút; Khó → interval×1.2; Nhớ → 2 ngày, 4 ngày, rồi interval×ease; từ mới hẹn ôn ngày mai; "Thuộc lòng" khi interval ≥ 21 ngày.
@@ -19,6 +19,14 @@
 - [2026-12-06] Phát âm bằng giọng đọc máy (SpeechSynthesis zh-CN) — miễn phí.
 - [2026-12-06] Nhân vật riêng vẽ SVG: Thầy Bảo Bảo (gấu trúc), Minh (kỹ sư Việt), Lý Na (đồng nghiệp Trung), Vương (quản lý) — không dùng tài nguyên có bản quyền của SuperChinese.
 - [2026-12-06] Video bài giảng dựng trong trình duyệt (SVG + CSS/JS + TTS + phụ đề), không dùng MP4.
+- [2026-12-06] v1.1.0–1.5.0 làm trong một phiên (Luyện nói → Video/nhân vật → Sổ từ → Luyện viết → PWA). Phiên cloud không có shell trên máy Tung nên chưa commit/push — Tung cần commit từ máy nhà.
+- [2026-12-06] Chấm nói: điểm = 70% khớp chữ (nhận dạng zh-CN, LCS) + 30% thanh điệu (đo cao độ, so với mẫu 4 thanh); chữ đúng nhưng thanh < 45 điểm → vàng; ≥ 60 mới qua. Có biến điệu thanh 3+3 → 2+3. Chỉ là ước lượng, không dùng dịch vụ trả phí.
+- [2026-12-06] Video bài giảng sinh từ dữ liệu bài bằng `node tools/gen-videos.js` → `js/data/videos.js` (script GHI ĐÈ file; sau khi sửa tay kịch bản một bài thì đừng chạy lại).
+- [2026-12-06] Luyện viết: không dùng thư viện Hanzi Writer, chỉ dùng DỮ LIỆU nét (hanzi-writer-data, Arphic Public License, trích 182 chữ trong khóa học vào `js/data/strokes.js`); phần vẽ/chấm tự viết. Nếu Tung không muốn dùng dữ liệu này: xóa `strokes.js`, `writer.js` và nút ✍️.
+- [2026-12-06] PWA: `sw.js` có hằng `VERSION` — phải đổi cùng `VERSION`/`APP_VERSION` mỗi lần phát hành, và thêm file mới vào mảng `FILES`.
+- [2026-12-06] Tự phát video lần đầu mở bài, lần sau chỉ xem lại ở hàng "Video bài giảng"; bài Pinyin chỉ có cảnh Mở đầu / Từ vựng / Kết.
+- [2026-12-06] Erhua 儿 gộp vào âm tiết trước khi khớp pinyin–chữ (kiểm tra 327 từ/câu: chỉ 8 trường hợp erhua lệch số âm tiết).
+- [2026-12-06] Chưa test micro thật (Playwright dùng mock). Rủi ro còn lại: nhận dạng + ghi âm dùng chung micro trên Chrome Android.
 
 ## Quy ước & sở thích
 - Giao diện tiếng Việt; trả lời Tung bằng tiếng Việt.
@@ -34,16 +42,25 @@
 - `js/data/course.js` — dữ liệu khóa học `window.COURSE` (chapters → lessons → words/sentences)
 - `js/data/lessons-extra.js` — `LESSON_EXTRA` (icon, màu, grammar, dialogue theo id bài), `SPEAKERS`, `CourseUtil.parts(lesson)` / `flatLessons()`
 - `img/landscape.svg` — nền phong cảnh lộ trình (lặp dọc)
-- `js/pinyin.js` — tách dấu thanh, số thanh, đặt dấu thanh
-- `js/store.js` — lưu tiến độ localStorage key `chineseez.v1` (data.version = 2): finishPart, addStudy/todayMinutes/streak, SRS, sao lưu
+- `js/pinyin.js` — tách dấu thanh, số thanh, đặt dấu thanh, `syllables()` tách âm tiết
+- `js/store.js` — lưu tiến độ localStorage key `chineseez.v1` (data.version = 3): finishPart, addStudy/todayMinutes/streak, SRS, sao lưu, `speak` (lịch sử điểm nói), `videos` (đã xem), toggleStar, addXp
 - `js/tts.js` — giọng đọc máy zh-CN / vi-VN
 - `js/sfx.js` — âm báo đúng/sai bằng Web Audio
-- `js/characters.js` — `panda(mood)` Thầy Bảo Bảo, `avatar(id)` Minh/Lý Na/Vương/người bán
+- `js/characters.js` — `panda(mood)`, `avatar(id,size,mood)`, `scene()`, `setMood()`; mood: normal/talk/happy/praise/encourage/think/wow/sad
 - `js/exercises.js` — `LessonPlayer.start(lesson, part, handlers)`: `buildPartSteps` theo loại phần (vocab/grammar/dialogue/test), các dạng bài tập, màn kết quả; xuất `distractors`, `shuffle`
 - `js/review.js` — `Review.start(words, onExit)`: phiên ôn tập tối đa 20 từ
-- `js/app.js` — `APP_VERSION`, điều hướng tab, bản đồ lộ trình (`renderLearn`), trang chi tiết bài (`renderDetail`), tab Ôn tập, tab Tôi
+- `js/app.js` — `APP_VERSION`, điều hướng tab, bản đồ lộ trình (`renderLearn`), trang chi tiết bài (`renderDetail`: hàng video + 6 phần), tab Ôn tập, tab Tôi, đăng ký Service Worker + thanh "Có bản mới"
+- `js/speech.js` — `Speech`: nhận dạng zh-CN + ghi âm + đo cao độ (tự tương quan), `score(h,p,rec)`, `chartSVG`; có `window.__SPEECH_MOCK` để test
+- `js/speak.js` — `Speak`: phiên luyện nói (từ / câu / nhập vai), `startLesson`, tab Luyện nói (`renderTab`)
+- `js/video.js` — `Video.play(lessonId)`: trình phát video hoạt hình; kịch bản ở `js/data/videos.js`
+- `js/writer.js` — `Writer.open(word)`: xem nét + tập viết; dữ liệu `js/data/strokes.js` (nạp khi cần)
+- `js/words.js` — `Words.render()`: tab Sổ từ + cửa sổ chi tiết từ
+- `sw.js`, `manifest.webmanifest`, `img/icon-*.png` — PWA
 
 ## Lỗi đã gặp & cách sửa
+- [2026-12-06] pinyin.js `syllables()`: dải ký tự regex thiếu chữ có dấu Latin-1 (à, è, ì…) làm tách sai → dùng \u00C0-\u024F; chữ hoa (Èr) phải hạ chữ thường trước khi bỏ dấu.
+- [2026-12-06] Video: nút ⏭ ở cảnh cuối phải dẫn tới màn kết thúc (trước đó kẹt ở cảnh cuối).
+- [2026-12-06] `img/landscape.svg` không nằm trong bản chép về cloud → khi test nhớ chép cả thư mục `img/`.
 - [2026-12-06] Nhãn "Bắt đầu" của bài đầu chương đè lên tiêu đề chương → node đầu cách đỉnh `TOP_Y = 100px`.
 - [2026-12-06] Đáp án nhiễu trùng chữ Hán khác nghĩa ghi (vd 四 ở py5 và h1l3) → hàm `distractors` loại cả từ trùng `h`.
 - [2026-12-06] Push tag từ phiên cloud bị proxy git trả 403 — tag chỉ có ở máy cloud; push code bình thường. Tung tự push tag từ máy nhà hoặc tạo release trên GitHub.

@@ -1,5 +1,27 @@
 # Changelog — ChineseEZ
 
+## [1.5.0] — 2026-12-06
+- **PWA:** `manifest.webmanifest`, biểu tượng app (192/512/maskable), `sw.js` lưu toàn bộ file để chạy offline; có bản mới thì hiện thanh "Có bản mới — tải lại". Tab Tôi hiện trạng thái offline và micro.
+
+## [1.4.0] — 2026-12-06
+- **Luyện viết chữ Hán (Feature 7):** hoạt ảnh thứ tự nét, tập viết bằng ngón tay, chấm từng nét (đúng nét / sai thứ tự / gợi ý sau 3 lần sai), tính sao theo số nét sai. Mở từ nút "✍️ Tập viết" ở thẻ từ trong bài và từ Sổ từ.
+- Dữ liệu nét `js/data/strokes.js` (182 chữ) trích từ hanzi-writer-data (Make Me a Hanzi, Arphic Public License); nạp khi cần, **không dùng thư viện JS ngoài** — phần vẽ và chấm nét tự viết (`js/writer.js`).
+
+## [1.3.0] — 2026-12-06
+- **Sổ từ vựng (Feature 9):** tab Sổ từ — danh sách từ đã học, tìm theo chữ Hán / pinyin không dấu / nghĩa tiếng Việt (không dấu cũng được), lọc ⭐ và "Hay sai", đánh dấu ⭐, cửa sổ chi tiết từ (ví dụ, số lần sai, điểm nói, luyện viết, luyện nói).
+
+## [1.2.0] — 2026-12-06
+- **Nhân vật & video bài giảng (Feature 6):** Thầy Bảo Bảo, Minh, Lý Na, Vương, người bán có biểu cảm (bình thường, nói, vui, khen, động viên, suy nghĩ, ngạc nhiên) và khẩu hình chuyển động khi nói.
+- Video bài giảng hoạt hình cho cả 18 bài (dựng bằng SVG + CSS + giọng đọc máy + phụ đề chữ Hán/pinyin/Việt); trình phát có phát/tạm dừng, tua cảnh, tốc độ 0.75×, bật/tắt phụ đề, bỏ qua; tự phát lần đầu mở bài, xem lại ở đầu trang bài. Kịch bản lưu ở `js/data/videos.js`.
+- Phản hồi bài tập: nhân vật vui mừng khi đúng, động viên khi sai, khen khi đạt ≥ 90%; màn kết quả có pháo giấy khi đạt ≥ 90%; lời chào ở trang chủ nhắc số từ cần ôn.
+
+## [1.1.0] — 2026-12-06
+- **Luyện nói chấm điểm (Feature 3):** nhận dạng giọng nói zh-CN, ghi âm, đo cao độ (thanh điệu), chấm 0–100 và tô màu từng chữ (xanh / vàng / đỏ), biểu đồ thanh điệu mẫu so với giọng bạn, nghe lại giọng mình và so sánh với giọng mẫu, câu nhận xét thanh điệu.
+- Đọc to từ, nói theo câu, **nhập vai hội thoại** (bạn là Minh, nghe lại cả đoạn cuối buổi); đạt ≥ 60 điểm mới qua, có nút "Bỏ qua lần này".
+- Phần **Luyện nói** trong trang bài (không bắt buộc) và **tab Luyện nói**: điểm trung bình 7 ngày, danh sách từ phát âm yếu, luyện lại từ yếu.
+- Báo rõ khi trình duyệt không hỗ trợ / từ chối quyền micro / mất mạng. Nếu máy không cho ghi âm và nhận dạng dùng chung micro thì tự chuyển sang chỉ nhận dạng.
+- Dữ liệu v3: thêm lịch sử luyện nói và video đã xem (tự chuyển từ v1/v2, file sao lưu cũ vẫn nhập được).
+
 ## [1.0.0] — 2026-12-06
 - **Làm lại giao diện kiểu SuperChinese (tối, xanh rêu + cam):**
   - Lộ trình nền tranh núi sông (SVG riêng `img/landscape.svg`), bài là vòng tròn lớn có hình minh họa, nối bằng đường uốn lượn, nhãn "Bắt đầu/Tiếp tục" nhảy.

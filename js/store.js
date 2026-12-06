@@ -2,7 +2,7 @@
 window.Store = (function () {
   const KEY = 'chineseez.v1';
   const DAY = 24 * 3600 * 1000;
-  const blank = () => ({ version: 2, lessons: {}, words: {}, xp: 0, daily: {}, created: Date.now() });
+  const blank = () => ({ version: 3, lessons: {}, words: {}, xp: 0, daily: {}, speak: { items: {}, days: {} }, videos: {}, created: Date.now() });
   let data = load();
 
   function startOfDay(t) { const d = new Date(t); d.setHours(0, 0, 0, 0); return d.getTime(); }
@@ -29,6 +29,11 @@ window.Store = (function () {
       d.version = 2;
     }
     d.daily = d.daily || {};
+    d.speak = d.speak || { items: {}, days: {} };
+    d.speak.items = d.speak.items || {};
+    d.speak.days = d.speak.days || {};
+    d.videos = d.videos || {};
+    d.version = 3; // v3: thêm lịch sử luyện nói, video đã xem
     return d;
   }
 
@@ -150,6 +155,51 @@ window.Store = (function () {
     return Object.values(data.words).sort((a, b) => (b.wrong - a.wrong) || (a.ease - b.ease)).slice(0, n);
   }
 
+
+  /* ---------- Luyện nói: lịch sử điểm ---------- */
+  function addSpeak(item, score) {
+    const k = dayKey();
+    const day = data.speak.days[k] || { sum: 0, n: 0 };
+    day.sum += score; day.n += 1;
+    data.speak.days[k] = day;
+    const key = item.h;
+    const r = data.speak.items[key] || { h: item.h, p: item.p, v: item.v, n: 0, sum: 0, best: 0, last: 0 };
+    r.n += 1; r.sum += score; r.best = Math.max(r.best, score); r.last = score; r.at = Date.now();
+    data.speak.items[key] = r;
+    data.xp += score >= 60 ? 2 : 1;
+    changed();
+  }
+  function speakAvgToday() {
+    const d = data.speak.days[dayKey()];
+    return d ? Math.round(d.sum / d.n) : null;
+  }
+  /* Điểm trung bình theo ngày, n ngày gần nhất (cũ → mới) */
+  function speakDays(n) {
+    const out = [];
+    for (let i = n - 1; i >= 0; i--) {
+      const t = Date.now() - i * DAY;
+      const d = data.speak.days[dayKey(t)];
+      out.push({ key: dayKey(t), day: new Date(t).getDate(), avg: d ? Math.round(d.sum / d.n) : null, n: d ? d.n : 0 });
+    }
+    return out;
+  }
+  function weakSpeak(threshold = 60) {
+    return Object.values(data.speak.items).filter(r => r.last < threshold).sort((a, b) => a.last - b.last);
+  }
+  function speakOf(h) { return data.speak.items[h] || null; }
+
+  /* ---------- Đánh dấu sao / video đã xem ---------- */
+  function toggleStar(h) {
+    const w = data.words[h];
+    if (!w) return false;
+    w.star = !w.star;
+    changed();
+    return w.star;
+  }
+  function addXp(n) { data.xp += n; changed(); }
+  function videoSeen(id) { return !!data.videos[id]; }
+  function markVideo(id) { data.videos[id] = Date.now(); changed(); }
+
   /* ---------- Sao lưu ---------- */
   function exportJSON() {
     data.lastBackup = Date.now();
@@ -181,6 +231,7 @@ window.Store = (function () {
     lesson, isDone, part, finishPart, save,
     addStudy, todayMinutes, streak,
     reviewWord, dueWords, weakWords, previewInterval,
+    addSpeak, speakAvgToday, speakDays, weakSpeak, speakOf, toggleStar, videoSeen, markVideo, addXp,
     exportJSON, parseBackup, importData, needsBackup,
     reset() { data = blank(); changed(); }
   };

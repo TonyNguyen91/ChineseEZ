@@ -128,7 +128,7 @@
 **Done khi:**
 - ✅ Hoạt ảnh thứ tự nét cho từng chữ trong bài; chế độ tập viết có chấm đúng/sai nét.
 - ❌ Không nhận dạng chữ viết tự do ngoài danh sách bài.
-- Ghi chú: cần thư viện Hanzi Writer (MIT) — sẽ hỏi lại trước khi thêm.
+- Ghi chú: v1.4.0 không dùng thư viện Hanzi Writer — chỉ dùng dữ liệu nét (hanzi-writer-data / Make Me a Hanzi, Arphic Public License) và code tự viết; chờ Tung xác nhận đồng ý dùng dữ liệu này.
 
 #### Feature 8: Điểm XP, chuỗi ngày, mục tiêu ngày
 **Story:** Là người học, tôi muốn thấy XP, chuỗi ngày học liên tiếp và mục tiêu 15 phút/ngày, để có động lực học đều.
@@ -254,3 +254,8 @@
 | 2026-12-06 | app v0.5.0 — Feature 5 Sao lưu tiến độ hoàn thành | Claude |
 | 2026-12-06 | v1.3 — giao diện kiểu SuperChinese: lộ trình nền phong cảnh tối, thanh trên (cấp độ, huy chương, chuỗi ngày), mục tiêu ngày 15 phút, trang chi tiết bài 6 phần (Từ vựng 1-2, Ngữ pháp, Bài khóa, Kiểm tra, Luyện nói) | Claude + Tung |
 | 2026-12-06 | app v1.0.0 — giao diện kiểu SuperChinese + trang chi tiết bài 6 phần + ngữ pháp & bài khóa 13 bài | Claude |
+| 2026-12-06 | app v1.1.0 — Feature 3 Luyện nói chấm điểm hoàn thành (đọc to, nói theo, nhập vai, tab Luyện nói, lịch sử điểm) | Claude |
+| 2026-12-06 | app v1.2.0 — Feature 6 nhân vật có biểu cảm/khẩu hình + video bài giảng 18 bài + phản hồi bài tập | Claude |
+| 2026-12-06 | app v1.3.0 — Feature 9 Sổ từ vựng & tra cứu | Claude |
+| 2026-12-06 | app v1.4.0 — Feature 7 Luyện viết chữ Hán (không dùng thư viện Hanzi Writer; chỉ dùng dữ liệu nét hanzi-writer-data, Arphic Public License — Tung duyệt/loại bỏ) | Claude |
+| 2026-12-06 | app v1.5.0 — PWA: manifest, service worker, offline, báo bản mới | Claude |

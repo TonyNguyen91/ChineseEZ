@@ -1,5 +1,6 @@
 /* ChineseEZ — điều hướng & màn hình chính */
-const APP_VERSION = '1.0.0';
+const APP_VERSION = '1.5.0';
+window.APP_VERSION = APP_VERSION;
 
 (function () {
   const $ = (sel, root = document) => root.querySelector(sel);
@@ -69,7 +70,7 @@ const APP_VERSION = '1.0.0';
         </header>
         <div class="map-greet">
           ${Characters.panda('happy', 52)}
-          <div>${greeting()}<br><span>Học tiếp <b>${esc(nextLesson.title)}</b> nhé.</span></div>
+          <div>${greeting()}<br><span>${due ? `Hôm nay có <b>${due}</b> từ cần ôn. ` : ''}Học tiếp <b>${esc(nextLesson.title)}</b> nhé.</span></div>
         </div>
         ${Store.needsBackup() ? '<div class="banner warn">Đã hơn 7 ngày chưa sao lưu tiến độ — vào tab <b>Tôi</b> → Xuất tiến độ.</div>' : ''}
         ${TTS.hasChinese ? '' : `<div class="banner warn">Máy chưa có giọng đọc tiếng Trung. Vào Cài đặt → Chuyển văn bản thành giọng nói → Google → tải "Tiếng Trung (Trung Quốc)".</div>`}
@@ -124,7 +125,7 @@ const APP_VERSION = '1.0.0';
         if (!isUnlocked(n.dataset.id)) return;
         learnView.scroll = $('#screen').scrollTop;
         learnView.lessonId = n.dataset.id;
-        renderDetail(n.dataset.id);
+        renderDetail(n.dataset.id, true);
         $('#screen').scrollTop = 0;
       };
     });
@@ -146,7 +147,7 @@ const APP_VERSION = '1.0.0';
     speak: { ico: '🎤', bg: '#2B3A67' }
   };
 
-  function renderDetail(id) {
+  function renderDetail(id, autoVideo) {
     const lesson = flatLessons().find(l => l.id === id);
     if (!lesson) { learnView.lessonId = null; return renderLearn(); }
     const ex = CourseUtil.extra(id);
@@ -172,44 +173,50 @@ const APP_VERSION = '1.0.0';
           </div>
         </section>
         <section class="parts">
+          ${Video.has(id) ? `
+            <button class="part-row" id="dtVideo">
+              <span class="part-ico" style="background:#E8453C">▶</span>
+              <span class="part-txt"><b>Video bài giảng</b><span>Thầy Bảo Bảo giảng bài · ${Store.videoSeen(id) ? 'xem lại' : 'xem trước khi học'}</span></span>
+              <span class="part-state">${Store.videoSeen(id) ? '<i class="ok">✓</i>' : '<i class="tag-new">MỚI</i>'}</span>
+            </button>` : ''}
           ${parts.map(p => {
             const st = PART_STYLE[p.kind];
             const r = Store.part(id, p.id);
             return `
-            <button class="part-row ${p.soon ? 'soon' : ''}" data-part="${p.id}">
+            <button class="part-row" data-part="${p.id}">
               <span class="part-ico" style="background:${st.bg}">${st.ico}</span>
               <span class="part-txt">
                 <b>${esc(p.title)}</b>
                 <span class="${p.kind === 'vocab' && lesson.type !== 'pinyin' ? 'hz' : ''}">${esc(p.sub)}</span>
               </span>
               <span class="part-state">
-                ${p.soon ? '<i class="tag-new">SẮP CÓ</i>' : r ? `<em>${r.pct}%</em><i class="ok">✓</i>` : '<i class="go">›</i>'}
+                ${r ? `<em>${r.pct}%</em><i class="ok">✓</i>` : '<i class="go">›</i>'}
               </span>
             </button>`;
           }).join('')}
         </section>
       </div>`;
     $('#dtBack').onclick = () => { learnView.lessonId = null; renderLearn(); };
-    $('#screen').querySelectorAll('.part-row').forEach(row => {
+    const back = () => renderDetail(id);
+    const vd = $('#dtVideo');
+    if (vd) vd.onclick = () => Video.play(id, { onClose: back });
+    $('#screen').querySelectorAll('.part-row[data-part]').forEach(row => {
       row.onclick = () => {
         const part = parts.find(p => p.id === row.dataset.part);
-        if (part.soon) { toast('Luyện nói chấm điểm sẽ có ở bản tiếp theo'); return; }
-        const back = () => renderDetail(id);
+        if (part.kind === 'speak') {
+          Speak.startLesson(lesson, part, {
+            onQuit: back,
+            onDone: (res, avg) => { back(); toast(`Luyện nói xong: ${avg} điểm · +${res.xp} XP`); }
+          });
+          return;
+        }
         LessonPlayer.start(lesson, part, { onDone: back, onQuit: back });
       };
     });
-  }
-
-  /* ---------- Các tab sẽ làm ở phiên bản sau ---------- */
-  function renderSoon(title, desc) {
-    $('#screen').innerHTML = `
-      <header class="page-top"><h1>${title}</h1></header>
-      <section class="soon">
-        ${Characters.panda('wow', 110)}
-        <p><b>Sắp có!</b></p>
-        <p class="muted">${desc}</p>
-      </section>
-      <footer class="app-foot">ChineseEZ v${APP_VERSION}</footer>`;
+    // Lần đầu mở bài: tự phát video bài giảng (có nút Bỏ qua)
+    if (autoVideo && Video.has(id) && !Store.videoSeen(id) && !Store.lesson(id)) {
+      Video.play(id, { onClose: back });
+    }
   }
 
   /* ---------- Tab Ôn tập ---------- */
@@ -276,6 +283,8 @@ const APP_VERSION = '1.0.0';
         </div>
         <div class="card list">
           <div class="row"><span>Giọng đọc tiếng Trung</span><b>${TTS.hasChinese ? 'Có ✓' : 'Chưa có'}</b></div>
+          <div class="row"><span>Luyện nói (micro)</span><b>${Speech.support().ok ? 'Hỗ trợ ✓' : 'Chưa hỗ trợ'}</b></div>
+          <div class="row"><span>Chạy offline</span><b>${'serviceWorker' in navigator && navigator.serviceWorker.controller ? 'Sẵn sàng ✓' : 'Chưa bật'}</b></div>
           <div class="row"><span>Phiên bản</span><b>v${APP_VERSION}</b></div>
         </div>
         ${Store.needsBackup() ? '<div class="banner warn" style="margin:0">Đã hơn 7 ngày bạn chưa sao lưu tiến độ. Bấm “Xuất tiến độ” để lưu file phòng khi đổi máy.</div>' : ''}
@@ -336,8 +345,8 @@ const APP_VERSION = '1.0.0';
   const TABS = {
     learn: renderLearn,
     review: renderReview,
-    speak: () => renderSoon('Luyện nói', 'Đọc vào mic, chấm điểm từng chữ và thanh điệu, nhập vai hội thoại với Lý Na.'),
-    words: () => renderSoon('Sổ từ vựng', 'Danh sách từ đã học, tìm kiếm và đánh dấu từ khó.'),
+    speak: () => Speak.renderTab(() => show('speak')),
+    words: () => Words.render(),
     me: renderMe
   };
 
@@ -367,6 +376,37 @@ const APP_VERSION = '1.0.0';
   if (window.speechSynthesis) {
     speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', () => {
       if (currentTab === 'learn' && !document.body.classList.contains('in-lesson')) renderLearn();
+    });
+  }
+
+  /* ---------- PWA: đăng ký Service Worker, báo khi có bản mới ---------- */
+  function updateBanner(reg) {
+    if (document.getElementById('updBar')) return;
+    const bar = document.createElement('div');
+    bar.id = 'updBar';
+    bar.className = 'upd-bar';
+    bar.innerHTML = 'Có bản mới — <button id="updGo">tải lại</button>';
+    $('#app').appendChild(bar);
+    $('#updGo').onclick = () => {
+      if (reg.waiting) reg.waiting.postMessage('skipWaiting');
+      else location.reload();
+    };
+  }
+  if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('sw.js').then(reg => {
+        if (reg.waiting && navigator.serviceWorker.controller) updateBanner(reg);
+        reg.addEventListener('updatefound', () => {
+          const nw = reg.installing;
+          if (!nw) return;
+          nw.addEventListener('statechange', () => {
+            if (nw.state === 'installed' && navigator.serviceWorker.controller) updateBanner(reg);
+          });
+        });
+      }).catch(() => { /* không bật được offline, app vẫn chạy bình thường */ });
+      let reloaded = false;
+      const hadController = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadController && !reloaded) { reloaded = true; location.reload(); } });
     });
   }
 
