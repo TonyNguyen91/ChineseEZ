@@ -1,6 +1,6 @@
 # PRD — ChineseEZ
 
-> Mô tả ngắn: Web app học tiếng Trung trên điện thoại, theo phong cách SuperChinese — bài học ngắn, tương tác, có luyện nói chấm điểm và ôn tập thông minh — dành cho người Việt đi làm, học từ con số 0.
+> Mô tả ngắn: Web app học tiếng Trung trên điện thoại, theo phong cách SuperChinese — video bài giảng hoạt hình với thầy gấu trúc, bài học ngắn, tương tác, có luyện nói chấm điểm và ôn tập thông minh — dành cho người Việt đi làm, học từ con số 0.
 
 ---
 
@@ -50,7 +50,7 @@
 - ✅ Câu sai được hỏi lại cuối bài.
 - ✅ Màn hình kết quả: % đúng, số sao, số từ mới, nút học tiếp / ôn lại.
 - ✅ Phát âm bằng giọng đọc có sẵn của máy (Web Speech API, `zh-CN`).
-- ❌ Không có video bài giảng, không có nhân vật hoạt hình.
+- ✅ Mỗi bài mở đầu bằng video bài giảng hoạt hình (xem Feature 6).
 
 #### Feature 3: Luyện nói chấm điểm (theo kiểu SuperChinese)
 **Story:** Là người học, tôi muốn đọc từ/câu/hội thoại vào mic, được chấm điểm chi tiết từng chữ và thanh điệu, nghe lại giọng mình so với giọng mẫu, để sửa phát âm như khi học với SuperChinese.
@@ -90,9 +90,32 @@
 
 ---
 
+#### Feature 6: Nhân vật hoạt hình & video bài giảng (theo kiểu SuperChinese)
+**Story:** Là người học, tôi muốn có thầy giáo hoạt hình giảng bài và các nhân vật đồng nghiệp xuất hiện xuyên suốt app, để học vui, dễ nhớ như xem phim hoạt hình.
+
+**Dàn nhân vật (thiết kế riêng của ChineseEZ, vẽ SVG — không dùng nhân vật của SuperChinese):**
+- **Thầy Bảo Bảo (宝宝老师)** — gấu trúc, thầy giáo dẫn bài, giảng bằng tiếng Việt, đọc mẫu tiếng Trung.
+- **Minh** — kỹ sư người Việt mới vào công ty, đang học tiếng Trung (vai người học).
+- **Lý Na (李娜)** — đồng nghiệp người Trung, thân thiện, hay hội thoại với Minh.
+- **Vương (王经理)** — quản lý người Trung, xuất hiện trong hội thoại công việc.
+- Mỗi nhân vật có các biểu cảm: bình thường, nói (khẩu hình), vui, khen, động viên, suy nghĩ, ngạc nhiên.
+
+**Done khi:**
+- ✅ **Video bài giảng hoạt hình** đầu mỗi bài (1–2 phút): Thầy Bảo Bảo giới thiệu từ mới, câu mẫu, điểm ngữ pháp; Minh & Lý Na diễn tình huống. Tạo bằng SVG + hoạt ảnh CSS/JS + giọng đọc máy (vi-VN cho lời giảng, zh-CN cho tiếng Trung) + phụ đề song ngữ (chữ Hán, pinyin, tiếng Việt).
+- ✅ Trình phát video: phát/tạm dừng, tua lại từng cảnh, tốc độ 0.75×/1×, bật/tắt phụ đề, bỏ qua video; xem lại được từ trang bài học.
+- ✅ Khẩu hình nhân vật chuyển động khớp tương đối với giọng đọc.
+- ✅ **Nhập vai hội thoại** (Feature 3): nhân vật nói vai A có khẩu hình, Minh là vai người học.
+- ✅ **Phản hồi bài tập:** nhân vật vui mừng khi đúng, động viên khi sai, khen khi đạt 3 sao.
+- ✅ **Màn hình chính & kết quả:** Thầy Bảo Bảo chào theo buổi, nhắc số từ cần ôn; màn hình kết quả có nhân vật ăn mừng.
+- ✅ Kịch bản video lưu dạng dữ liệu (cảnh, nhân vật, lời thoại, hành động) trong `data/`, để thêm bài mới không phải viết code.
+- ❌ Không có video quay người thật, không dùng file MP4 (toàn bộ dựng trong trình duyệt, chạy offline).
+- ❌ Không dùng nhân vật, hình ảnh, âm thanh của SuperChinese hay bên thứ ba có bản quyền.
+
+---
+
 ### 🔵 SHOULD (nên có, không gấp)
 
-#### Feature 6: Luyện viết chữ Hán
+#### Feature 7: Luyện viết chữ Hán
 **Story:** Là người học, tôi muốn xem thứ tự nét và tập viết bằng ngón tay, để nhớ mặt chữ.
 
 **Done khi:**
@@ -100,14 +123,14 @@
 - ❌ Không nhận dạng chữ viết tự do ngoài danh sách bài.
 - Ghi chú: cần thư viện Hanzi Writer (MIT) — sẽ hỏi lại trước khi thêm.
 
-#### Feature 7: Điểm XP, chuỗi ngày, mục tiêu ngày
+#### Feature 8: Điểm XP, chuỗi ngày, mục tiêu ngày
 **Story:** Là người học, tôi muốn thấy XP, chuỗi ngày học liên tiếp và mục tiêu 15 phút/ngày, để có động lực học đều.
 
 **Done khi:**
 - ✅ Cộng XP theo bài/ôn tập; đếm chuỗi ngày (streak); vòng tiến độ mục tiêu ngày.
 - ❌ Không có bảng xếp hạng với người khác.
 
-#### Feature 8: Sổ từ vựng & tra cứu
+#### Feature 9: Sổ từ vựng & tra cứu
 **Story:** Là người học, tôi muốn xem lại tất cả từ đã học, tìm kiếm và đánh dấu từ khó, để tra nhanh khi cần trong công việc.
 
 **Done khi:**
@@ -134,6 +157,7 @@
 | Backend | Không có | App cá nhân, không cần máy chủ |
 | Database | localStorage + file JSON xuất/nhập | Đơn giản, offline, không cần tài khoản |
 | Dữ liệu bài học | File JS/JSON tĩnh trong repo (`data/`) | Dễ bổ sung bài mới |
+| Nhân vật & video | SVG + CSS animation + JS điều khiển cảnh, đồng bộ với SpeechSynthesis | Không cần file video, nhẹ, offline |
 | Auth | Không có | Một người dùng |
 | Hosting | GitHub Pages + Service Worker (PWA) | Miễn phí, HTTPS (cần cho mic), dùng offline, cài như app |
 
@@ -199,9 +223,9 @@
 
 **Giới hạn:**
 - Budget: 0đ (không dùng dịch vụ trả phí).
-- Timeline: TBD — đề xuất MVP (Feature 1–5) trong khoảng 7–9 phiên làm việc (Feature 3 mở rộng chiếm ~2–3 phiên).
+- Timeline: TBD — đề xuất MVP (Feature 1–6) trong khoảng 10–12 phiên làm việc (Feature 3 luyện nói ~2–3 phiên, Feature 6 nhân vật & video ~3 phiên).
 - Team size: 1 người (Tung) + trợ lý AI.
-- Tech constraints: Không build, không backend; thư viện ngoài chỉ thêm khi Tung đồng ý.
+- Tech constraints: Không build, không backend; thư viện ngoài chỉ thêm khi Tung đồng ý. Nhân vật vẽ bằng SVG, hoạt hình bằng CSS/JS.
 
 **Assumptions (giả định):**
 - Dùng chủ yếu trên Chrome Android, có giọng đọc Google TTS tiếng Trung.
@@ -216,3 +240,4 @@
 |---|---|---|
 | 2026-12-06 | v1 — draft đầu tiên | Claude + Tung |
 | 2026-12-06 | v1.1 — mở rộng Feature 3 Luyện nói theo kiểu SuperChinese (chấm từng chữ, thanh điệu, ghi âm, shadowing, nhập vai hội thoại, tab riêng, lịch sử điểm) | Claude + Tung |
+| 2026-12-06 | v1.2 — thêm Feature 6 Nhân vật hoạt hình (Thầy Bảo Bảo gấu trúc, Minh, Lý Na, Vương) & video bài giảng hoạt hình dựng trong app; SHOULD đổi số thành 7–9 | Claude + Tung |
