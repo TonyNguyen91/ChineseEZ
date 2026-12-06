@@ -1,5 +1,16 @@
 # Changelog — ChineseEZ
 
+## [1.0.0] — 2026-12-06
+- **Làm lại giao diện kiểu SuperChinese (tối, xanh rêu + cam):**
+  - Lộ trình nền tranh núi sông (SVG riêng `img/landscape.svg`), bài là vòng tròn lớn có hình minh họa, nối bằng đường uốn lượn, nhãn "Bắt đầu/Tiếp tục" nhảy.
+  - Thanh trên: huy hiệu cấp độ (PY/L1), huy chương theo XP (Đồng/Bạc/Vàng), chuỗi ngày học 🔥.
+  - Thanh dưới bản đồ: mục tiêu ngày "X/15 Phút" (đếm thời gian học thật) + nút Ôn tập có số từ đến hạn.
+- **Trang chi tiết bài:** các phần Từ vựng 1, Từ vựng 2, Ngữ pháp, Bài khóa, Bài kiểm tra, Luyện nói (sắp có), mỗi phần có % và ✓; bài Pinyin có Học âm & thanh điệu + Bài kiểm tra.
+- **Nội dung mới:** 13 điểm ngữ pháp (công thức, giải thích, ví dụ có phát âm) và 13 bài khóa hội thoại Minh – Lý Na – quản lý Vương – người bán (`js/data/lessons-extra.js`).
+- Dạng bài mới: giảng ngữ pháp, xem bài khóa (nghe từng câu / cả bài, bật tắt pinyin & dịch), "Ai đó nói gì?", "Câu này nghĩa là gì?".
+- Avatar SVG cho Minh, Lý Na, Vương, người bán.
+- **Thay đổi cấu trúc dữ liệu (v2):** tiến độ lưu theo từng phần của bài, thêm thời gian học theo ngày; dữ liệu cũ (v1) và file sao lưu cũ được tự chuyển đổi.
+
 ## [0.5.0] — 2026-12-06
 - Tab Tôi: Xuất tiến độ ra file `chineseez-tien-do-YYYY-MM-DD.json`, Nhập tiến độ từ file (kiểm tra định dạng, hỏi xác nhận trước khi thay thế, giới hạn 5 MB).
 - Nhắc sao lưu ở trang chủ và tab Tôi khi đã hơn 7 ngày chưa xuất file.

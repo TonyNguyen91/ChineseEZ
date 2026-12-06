@@ -6,7 +6,7 @@ window.Review = (function () {
   let R = null;
 
   function start(words, onExit) {
-    R = { queue: words.slice(0, MAX_PER_SESSION), idx: 0, total: Math.min(words.length, MAX_PER_SESSION), stats: { 0: 0, 1: 0, 2: 0 }, onExit };
+    R = { startedAt: Date.now(), queue: words.slice(0, MAX_PER_SESSION), idx: 0, total: Math.min(words.length, MAX_PER_SESSION), stats: { 0: 0, 1: 0, 2: 0 }, onExit };
     document.body.classList.add('in-lesson');
     $('#screen').innerHTML = `
       <div class="lesson">
@@ -25,8 +25,13 @@ window.Review = (function () {
     show();
   }
 
+  function track() {
+    if (R && R.startedAt) { Store.addStudy(Math.round((Date.now() - R.startedAt) / 1000)); R.startedAt = 0; }
+  }
+
   function exit() {
     if (window.speechSynthesis) speechSynthesis.cancel();
+    track();
     document.body.classList.remove('in-lesson');
     R.onExit();
   }
@@ -116,6 +121,7 @@ window.Review = (function () {
   }
 
   function finish() {
+    track();
     document.body.classList.remove('in-lesson');
     SFX.done();
     const done = R.total;

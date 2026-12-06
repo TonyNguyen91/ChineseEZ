@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 1000" preserveAspectRatio="xMidYMin slice">
+  <!-- Nền phong cảnh núi đá vôi & sông — vẽ riêng cho ChineseEZ, lặp theo chiều dọc -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4C7866"/>
+      <stop offset=".55" stop-color="#6A9480"/>
+      <stop offset="1" stop-color="#4C7866"/>
+    </linearGradient>
+    <linearGradient id="mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9DBDA9" stop-opacity="0"/>
+      <stop offset="1" stop-color="#9DBDA9" stop-opacity=".55"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="1000" fill="url(#sky)"/>
+
+  <!-- Dãy núi xa -->
+  <path d="M0 330 C20 250 40 230 55 300 C62 210 85 170 100 260 C112 300 120 240 140 200 C160 160 170 260 185 290 C200 230 215 180 235 250 C250 300 262 220 285 190 C305 165 315 260 330 280 C345 220 365 200 380 250 C390 280 395 270 400 260 L400 420 L0 420 Z" fill="#5E8B76" opacity=".7"/>
+  <rect y="300" width="400" height="130" fill="url(#mist)"/>
+
+  <!-- Dãy núi gần -->
+  <path d="M-10 520 C10 420 30 380 50 450 C58 360 90 320 105 420 C115 470 125 400 150 370 C172 345 180 450 198 480 L198 560 L-10 560 Z" fill="#456F5E" opacity=".75"/>
+  <path d="M230 540 C245 450 262 400 282 470 C292 390 318 340 336 430 C346 480 360 420 378 400 C392 385 400 430 410 460 L410 570 L230 570 Z" fill="#456F5E" opacity=".75"/>
+
+  <!-- Mặt sông -->
+  <rect y="555" width="400" height="120" fill="#7FA48F" opacity=".45"/>
+  <path d="M30 600 H120 M200 620 H330 M90 645 H170 M260 660 H360" stroke="#B9D2C2" stroke-width="2" stroke-linecap="round" opacity=".5"/>
+
+  <!-- Thuyền nhỏ -->
+  <g transform="translate(48 600)" opacity=".75">
+    <path d="M0 10 Q30 22 70 10 L64 16 Q30 26 6 16 Z" fill="#2E3B33"/>
+    <path d="M22 10 Q32 -6 46 10 Z" fill="#3D4A40"/>
+    <path d="M52 8 L92 -10" stroke="#2E3B33" stroke-width="2"/>
+  </g>
+
+  <!-- Chim bay -->
+  <g stroke="#3E5F51" stroke-width="2" fill="none" stroke-linecap="round" opacity=".7">
+    <path d="M290 120 q6 -6 12 0 q6 -6 12 0"/>
+    <path d="M320 150 q5 -5 10 0 q5 -5 10 0"/>
+    <path d="M90 780 q6 -6 12 0 q6 -6 12 0"/>
+  </g>
+
+  <!-- Núi mờ phía dưới để nối tiếp khi lặp -->
+  <path d="M0 900 C30 820 55 800 75 860 C90 790 120 760 140 840 C160 900 175 830 200 800 C225 775 240 870 260 890 C280 830 300 800 320 850 C340 900 360 840 380 820 C392 810 400 840 400 860 L400 1000 L0 1000 Z" fill="#5A8671" opacity=".55"/>
+  <rect y="880" width="400" height="120" fill="url(#mist)" opacity=".7"/>
+</svg>

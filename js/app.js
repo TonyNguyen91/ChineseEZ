@@ -1,101 +1,203 @@
 /* ChineseEZ — điều hướng & màn hình chính */
-const APP_VERSION = '0.5.0';
+const APP_VERSION = '1.0.0';
 
 (function () {
   const $ = (sel, root = document) => root.querySelector(sel);
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   let currentTab = 'learn';
+  const learnView = { lessonId: null, scroll: null };
 
-  /* Danh sách bài theo thứ tự để tính mở khóa */
-  function flatLessons() {
-    const out = [];
-    COURSE.chapters.forEach(c => c.lessons.forEach(l => out.push(l)));
-    return out;
-  }
+  /* ---------- Lộ trình ---------- */
+  function flatLessons() { return CourseUtil.flatLessons(); }
 
   function isUnlocked(lessonId) {
     const list = flatLessons();
     const i = list.findIndex(l => l.id === lessonId);
     if (i <= 0) return true;
-    return !!Store.lesson(list[i - 1].id);
+    return Store.isDone(list[i - 1].id);
   }
 
   function greeting() {
     const h = new Date().getHours();
-    if (h < 11) return { vi: 'Chào buổi sáng!', zh: '早上好！' };
-    if (h < 18) return { vi: 'Chào buổi chiều!', zh: '下午好！' };
-    return { vi: 'Chào buổi tối!', zh: '晚上好！' };
+    if (h < 11) return 'Chào buổi sáng! 早上好！';
+    if (h < 18) return 'Chào buổi chiều! 下午好！';
+    return 'Chào buổi tối! 晚上好！';
   }
 
-  /* ---------- Tab Học: bản đồ lộ trình ---------- */
+  function medal(xp) {
+    if (xp >= 1500) return { ico: '🥇', name: 'Vàng' };
+    if (xp >= 500) return { ico: '🥈', name: 'Bạc' };
+    return { ico: '🥉', name: 'Đồng' };
+  }
+
+  const DAILY_GOAL = 15;
+  // Vị trí ngang của các bài theo kiểu đường uốn lượn
+  const XS = [50, 74, 50, 26];
+  const STEP_Y = 176;
+  const TOP_Y = 100;
+
+  function trailSVG(n, height) {
+    const pts = Array.from({ length: n }, (_, i) => ({ x: XS[i % 4], y: TOP_Y + i * STEP_Y }));
+    let d = '';
+    pts.forEach((p, i) => {
+      if (i === 0) { d += `M${p.x} ${p.y}`; return; }
+      const q = pts[i - 1];
+      d += ` C${q.x} ${q.y + 95} ${p.x} ${p.y - 95} ${p.x} ${p.y}`;
+    });
+    return `<svg class="trail-line" viewBox="0 0 100 ${height}" preserveAspectRatio="none" width="100%" height="${height}">
+      <path d="${d}" fill="none" stroke="rgba(255,255,255,.35)" stroke-width="14" stroke-linecap="round" vector-effect="non-scaling-stroke"/>
+    </svg>`;
+  }
+
   function renderLearn() {
+    if (learnView.lessonId) return renderDetail(learnView.lessonId);
     const list = flatLessons();
-    const doneCount = list.filter(l => Store.lesson(l.id)).length;
-    const nextLesson = list.find(l => !Store.lesson(l.id)) || list[list.length - 1];
-    const g = greeting();
+    const nextLesson = list.find(l => !Store.isDone(l.id)) || list[list.length - 1];
     const due = Store.dueWords().length;
+    const xp = Store.data.xp;
+    const m = medal(xp);
+    const mins = Store.todayMinutes();
+    const streak = Store.streak();
+    const level = nextLesson.chapter === 'py' ? 'PY' : 'L1';
     const scr = $('#screen');
     scr.innerHTML = `
-      <header class="home-top">
-        <div class="brand">Chinese<span>EZ</span></div>
-        <div class="xp">⭐ ${Store.data.xp} XP</div>
-      </header>
-      <section class="hello">
-        ${Characters.panda('happy', 84)}
-        <div class="bubble">
-          <div class="bubble-title">${g.vi} <span class="hz">${g.zh}</span></div>
-          <p>Hôm nay học tiếp <b>${esc(nextLesson.title)}</b> nhé.</p>
-          <div class="mini-progress"><div style="width:${Math.round(doneCount / list.length * 100)}%"></div></div>
-          <p class="muted small">Đã xong ${doneCount}/${list.length} bài</p>
-          ${due ? `<button class="due-chip" id="homeDue">🔁 Hôm nay cần ôn: <b>${due}</b> từ</button>` : ''}
+      <div class="learn">
+        <header class="map-top">
+          <div class="lv-badge" title="Cấp độ">${level}</div>
+          <div class="medal" title="Huy chương ${m.name}">${m.ico}<span>${xp} XP</span></div>
+          <div class="streak ${streak ? 'on' : ''}" title="Chuỗi ngày học">🔥<b>${streak}</b><span>ngày</span></div>
+        </header>
+        <div class="map-greet">
+          ${Characters.panda('happy', 52)}
+          <div>${greeting()}<br><span>Học tiếp <b>${esc(nextLesson.title)}</b> nhé.</span></div>
         </div>
-      </section>
-      ${Store.needsBackup() ? '<div class="banner warn">Đã hơn 7 ngày chưa sao lưu tiến độ — vào tab <b>Tôi</b> → Xuất tiến độ.</div>' : ''}
-      ${TTS.hasChinese ? '' : `<div class="banner warn">Máy chưa có giọng đọc tiếng Trung. Vào Cài đặt → Chuyển văn bản thành giọng nói → Google → tải "Tiếng Trung (Trung Quốc)".</div>`}
-      <section class="map">
-        ${COURSE.chapters.map(ch => `
-          <div class="chapter">
+        ${Store.needsBackup() ? '<div class="banner warn">Đã hơn 7 ngày chưa sao lưu tiến độ — vào tab <b>Tôi</b> → Xuất tiến độ.</div>' : ''}
+        ${TTS.hasChinese ? '' : `<div class="banner warn">Máy chưa có giọng đọc tiếng Trung. Vào Cài đặt → Chuyển văn bản thành giọng nói → Google → tải "Tiếng Trung (Trung Quốc)".</div>`}
+        ${COURSE.chapters.map(ch => {
+          const h = TOP_Y + (ch.lessons.length - 1) * STEP_Y + 120;
+          return `
+          <section class="chapter">
             <div class="chapter-head">
               <div class="chapter-title">${esc(ch.title)}</div>
               <div class="chapter-desc">${esc(ch.desc)}</div>
             </div>
-            <div class="path">
+            <div class="trail" style="height:${h}px">
+              ${trailSVG(ch.lessons.length, h)}
               ${ch.lessons.map((l, i) => {
+                const ex = CourseUtil.extra(l.id);
                 const rec = Store.lesson(l.id);
+                const done = Store.isDone(l.id);
                 const open = isUnlocked(l.id);
-                const isNext = l.id === nextLesson.id && !rec;
-                const cls = rec ? 'done' : open ? 'open' : 'locked';
+                const isNext = l.id === nextLesson.id && !done;
+                const started = rec && !done;
+                const cls = done ? 'done' : open ? 'open' : 'locked';
                 return `
-                <button class="node ${cls} ${isNext ? 'next' : ''} ${i % 2 ? 'right' : 'left'}" data-id="${l.id}" ${open ? '' : 'disabled'}>
-                  <span class="node-ico">${rec ? '✓' : open ? (l.type === 'pinyin' ? 'ā' : '学') : '🔒'}</span>
-                  <span class="node-label">
-                    <span class="node-title">${esc(l.title)}</span>
-                    <span class="node-stars">${rec ? [1, 2, 3].map(s => s <= rec.stars ? '★' : '☆').join('') : isNext ? 'Bắt đầu' : ''}</span>
+                <button class="node ${cls} ${isNext ? 'next' : ''}" data-id="${l.id}" ${open ? '' : 'disabled'}
+                  style="left:${XS[i % 4]}%;top:${TOP_Y + i * STEP_Y - 52}px">
+                  ${isNext ? `<span class="node-tag">${started ? 'Tiếp tục' : 'Bắt đầu'}</span>` : ''}
+                  <span class="node-ring" style="--c:${ex.color || '#26C281'}">
+                    <span class="node-ico">${open ? (ex.icon || '学') : '🔒'}</span>
+                    ${done ? `<span class="node-check">${'★'.repeat(rec.stars)}</span>` : ''}
                   </span>
+                  <span class="node-title">${esc(l.title)}</span>
                 </button>`;
               }).join('')}
             </div>
-          </div>`).join('')}
-      </section>
-      <footer class="app-foot">ChineseEZ v${APP_VERSION}</footer>`;
+          </section>`;
+        }).join('')}
+        <footer class="app-foot">ChineseEZ v${APP_VERSION}</footer>
+        <div class="dock">
+          <button class="goal" id="dockGoal">
+            ${Characters.panda(mins >= DAILY_GOAL ? 'happy' : 'normal', 40)}
+            <span class="goal-txt"><b class="${mins >= DAILY_GOAL ? 'ok' : ''}">${Math.min(mins, 999)}</b>/${DAILY_GOAL} Phút
+              <span class="goal-bar"><i style="width:${Math.min(100, mins / DAILY_GOAL * 100)}%"></i></span>
+            </span>
+          </button>
+          <button class="dock-review" id="dockReview">🔁 Ôn tập ${due ? `<i class="badge-in">${due > 99 ? '99+' : due}</i>` : ''}</button>
+        </div>
+      </div>`;
 
-    const dueBtn = $('#homeDue');
-    if (dueBtn) dueBtn.onclick = () => show('review');
+    $('#dockReview').onclick = () => show('review');
+    $('#dockGoal').onclick = () => toast(mins >= DAILY_GOAL ? 'Đã đạt mục tiêu hôm nay! 🎉' : `Hôm nay đã học ${mins} phút. Mục tiêu ${DAILY_GOAL} phút/ngày.`);
     scr.querySelectorAll('.node').forEach(n => {
       n.onclick = () => {
-        const lesson = list.find(l => l.id === n.dataset.id);
-        if (!lesson || !isUnlocked(lesson.id)) return;
-        LessonPlayer.start(lesson, {
-          onDone: () => show('learn'),
-          onQuit: () => show('learn')
-        });
+        if (!isUnlocked(n.dataset.id)) return;
+        learnView.scroll = $('#screen').scrollTop;
+        learnView.lessonId = n.dataset.id;
+        renderDetail(n.dataset.id);
+        $('#screen').scrollTop = 0;
       };
     });
     const nextNode = scr.querySelector('.node.next');
-    // Chỉ tự cuộn khi bài tiếp theo nằm ngoài màn hình đầu
-    if (nextNode && nextNode.getBoundingClientRect().bottom > window.innerHeight - 80) {
-      setTimeout(() => nextNode.scrollIntoView({ block: 'center', behavior: 'smooth' }), 50);
+    if (nextNode && learnView.scroll == null) {
+      const top = nextNode.getBoundingClientRect().top;
+      if (top > window.innerHeight * 0.6) scr.scrollTop = top - window.innerHeight * 0.35;
+    } else if (learnView.scroll != null) {
+      scr.scrollTop = learnView.scroll;
     }
+  }
+
+  /* ---------- Trang chi tiết bài ---------- */
+  const PART_STYLE = {
+    vocab: { ico: 'a', bg: '#FFB300' },
+    grammar: { ico: '文', bg: '#8E7CF6' },
+    dialogue: { ico: '💬', bg: '#34C77B' },
+    test: { ico: '✎', bg: '#4FC3F7' },
+    speak: { ico: '🎤', bg: '#2B3A67' }
+  };
+
+  function renderDetail(id) {
+    const lesson = flatLessons().find(l => l.id === id);
+    if (!lesson) { learnView.lessonId = null; return renderLearn(); }
+    const ex = CourseUtil.extra(id);
+    const parts = CourseUtil.parts(lesson);
+    const req = parts.filter(p => p.required);
+    const doneParts = req.filter(p => Store.part(id, p.id)).length;
+    const rec = Store.lesson(id);
+    $('#screen').innerHTML = `
+      <div class="detail">
+        <header class="detail-top">
+          <button class="icon-btn light" id="dtBack" aria-label="Quay lại">←</button>
+        </header>
+        <section class="detail-hero">
+          <div class="hero-tile" style="background:${ex.color || '#26C281'}">${ex.icon || '学'}</div>
+          <div class="hero-info">
+            <h1>${esc(lesson.title)}</h1>
+            <div class="chips">
+              <span class="chip-s">⏱ ${req.length * 4}–${req.length * 6} phút</span>
+              <span class="chip-s">⚡ ${req.length * 10 + 10}</span>
+            </div>
+            <div class="hero-prog"><i style="width:${Math.round(doneParts / req.length * 100)}%"></i></div>
+            <div class="hero-sub">${rec && rec.done ? `Đã hoàn thành ${'★'.repeat(rec.stars)}` : `${doneParts}/${req.length} phần`}</div>
+          </div>
+        </section>
+        <section class="parts">
+          ${parts.map(p => {
+            const st = PART_STYLE[p.kind];
+            const r = Store.part(id, p.id);
+            return `
+            <button class="part-row ${p.soon ? 'soon' : ''}" data-part="${p.id}">
+              <span class="part-ico" style="background:${st.bg}">${st.ico}</span>
+              <span class="part-txt">
+                <b>${esc(p.title)}</b>
+                <span class="${p.kind === 'vocab' && lesson.type !== 'pinyin' ? 'hz' : ''}">${esc(p.sub)}</span>
+              </span>
+              <span class="part-state">
+                ${p.soon ? '<i class="tag-new">SẮP CÓ</i>' : r ? `<em>${r.pct}%</em><i class="ok">✓</i>` : '<i class="go">›</i>'}
+              </span>
+            </button>`;
+          }).join('')}
+        </section>
+      </div>`;
+    $('#dtBack').onclick = () => { learnView.lessonId = null; renderLearn(); };
+    $('#screen').querySelectorAll('.part-row').forEach(row => {
+      row.onclick = () => {
+        const part = parts.find(p => p.id === row.dataset.part);
+        if (part.soon) { toast('Luyện nói chấm điểm sẽ có ở bản tiếp theo'); return; }
+        const back = () => renderDetail(id);
+        LessonPlayer.start(lesson, part, { onDone: back, onQuit: back });
+      };
+    });
   }
 
   /* ---------- Các tab sẽ làm ở phiên bản sau ---------- */
@@ -162,7 +264,7 @@ const APP_VERSION = '0.5.0';
   /* ---------- Tab Tôi ---------- */
   function renderMe() {
     const d = Store.data;
-    const lessonsDone = Object.keys(d.lessons).length;
+    const lessonsDone = Object.keys(d.lessons).filter(id => d.lessons[id].done).length;
     const words = Object.keys(d.words).length;
     $('#screen').innerHTML = `
       <header class="page-top"><h1>Tôi</h1></header>
@@ -247,10 +349,12 @@ const APP_VERSION = '0.5.0';
   }
 
   function show(tab) {
+    if (currentTab === 'learn' && !learnView.lessonId) learnView.scroll = $('#screen').scrollTop;
+    if (tab === 'learn' && currentTab === 'learn') learnView.lessonId = null;
     currentTab = tab;
     updateBadge();
     document.querySelectorAll('#tabbar button').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-    $('#screen').scrollTop = 0;
+    if (tab !== 'learn') $('#screen').scrollTop = 0;
     TABS[tab]();
   }
 

@@ -40,5 +40,29 @@ window.Characters = (function () {
   const ENCOURAGE = ['Không sao, thử lại nhé!', 'Gần đúng rồi!', 'Cố lên!', 'Nhớ kỹ đáp án này nhé!'];
   const pick = arr => arr[Math.floor(Math.random() * arr.length)];
 
-  return { panda, cheer: () => pick(CHEER), encourage: () => pick(ENCOURAGE) };
+  /* Avatar tròn cho nhân vật hội thoại (bản đơn giản; Feature 6 sẽ thêm biểu cảm, khẩu hình) */
+  const PEOPLE = {
+    minh: { bg: '#26C281', skin: '#F6C9A0', hair: '#5B3A29', shirt: '#FF7043', hairPath: 'M30 42 Q32 20 60 20 Q88 20 90 42 Q84 30 60 32 Q40 32 30 42 Z' },
+    li: { bg: '#FF8A80', skin: '#FADBC3', hair: '#2B2B2B', shirt: '#E53935', hairPath: 'M28 50 Q26 18 60 18 Q94 18 92 50 Q90 34 60 30 Q34 32 28 50 Z', bun: true },
+    wang: { bg: '#5C6BC0', skin: '#F2C7A0', hair: '#555', shirt: '#37474F', hairPath: 'M32 40 Q36 22 60 22 Q84 22 88 40 Q80 30 60 30 Q42 30 32 40 Z', glasses: true, tie: true },
+    shop: { bg: '#FFB300', skin: '#F6CFAE', hair: '#6D4C41', shirt: '#43A047', hairPath: 'M30 46 Q30 20 60 20 Q90 20 90 46 Q86 30 60 30 Q36 30 30 46 Z' }
+  };
+  function avatar(id, size = 44) {
+    if (id === 'panda') return panda('normal', size);
+    const c = PEOPLE[id] || PEOPLE.minh;
+    return `<svg class="avatar" width="${size}" height="${size}" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="58" fill="${c.bg}"/>
+      <path d="M22 118 Q24 86 60 86 Q96 86 98 118 Z" fill="${c.shirt}"/>
+      ${c.tie ? '<path d="M56 88 L64 88 L62 112 L58 112 Z" fill="#E53935"/>' : ''}
+      <circle cx="60" cy="54" r="28" fill="${c.skin}"/>
+      ${c.bun ? `<circle cx="60" cy="16" r="10" fill="${c.hair}"/>` : ''}
+      <path d="${c.hairPath}" fill="${c.hair}"/>
+      <circle cx="50" cy="56" r="3.2" fill="#2B2B2B"/><circle cx="70" cy="56" r="3.2" fill="#2B2B2B"/>
+      ${c.glasses ? '<circle cx="50" cy="56" r="8" fill="none" stroke="#2B2B2B" stroke-width="2.5"/><circle cx="70" cy="56" r="8" fill="none" stroke="#2B2B2B" stroke-width="2.5"/><path d="M58 56 L62 56" stroke="#2B2B2B" stroke-width="2.5"/>' : ''}
+      <path d="M52 68 Q60 74 68 68" stroke="#B5533C" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <ellipse cx="43" cy="65" rx="5" ry="3" fill="#FF8A80" opacity=".6"/><ellipse cx="77" cy="65" rx="5" ry="3" fill="#FF8A80" opacity=".6"/>
+    </svg>`;
+  }
+
+  return { panda, avatar, cheer: () => pick(CHEER), encourage: () => pick(ENCOURAGE) };
 })();

@@ -32,39 +32,60 @@ window.LessonPlayer = (function () {
     return pool.slice(0, n);
   }
 
-  /* ---------- Xây chuỗi bước của một bài ---------- */
-  function buildSteps(lesson) {
-    const steps = [{ type: 'intro' }];
-    const words = lesson.words;
-    const quizTypes = lesson.type === 'pinyin'
+  /* ---------- Xây chuỗi bước cho từng phần của bài ---------- */
+  function quizFor(lesson, w, k) {
+    const types = lesson.type === 'pinyin'
       ? ['tone', 'listen_meaning', 'hanzi_meaning', 'tone']
       : ['listen_meaning', 'hanzi_meaning', 'meaning_hanzi', 'listen_hanzi'];
+    return { type: types[k % types.length], word: w, graded: true };
+  }
 
-    for (let i = 0; i < words.length; i += 3) {
-      const group = words.slice(i, i + 3);
-      group.forEach(w => steps.push({ type: 'learn', word: w }));
-      group.forEach((w, k) => steps.push({ type: quizTypes[(i + k) % quizTypes.length], word: w, graded: true }));
+  function buildPartSteps(lesson, part) {
+    const ex = CourseUtil.extra(lesson.id);
+    const steps = [{ type: 'intro' }];
+    const words = part.words;
+
+    if (part.kind === 'vocab') {
+      for (let i = 0; i < words.length; i += 3) {
+        const group = words.slice(i, i + 3);
+        group.forEach(w => steps.push({ type: 'learn', word: w }));
+        group.forEach((w, k) => steps.push(quizFor(lesson, w, i + k)));
+      }
+      const mixed = shuffle(words);
+      for (let i = 0; i + 3 < mixed.length; i += 4) steps.push({ type: 'match', words: mixed.slice(i, i + 4), graded: true });
+      // Câu sắp xếp ở Từ vựng 2 (khi đã đủ từ)
+      if (part.id === 'v2') (lesson.sentences || []).forEach(s => steps.push({ type: 'order', sentence: s, graded: true }));
     }
-    // Ghép cặp: mỗi nhóm 4 từ
-    const mixed = shuffle(words);
-    for (let i = 0; i + 3 < mixed.length; i += 4) {
-      steps.push({ type: 'match', words: mixed.slice(i, i + 4), graded: true });
+
+    if (part.kind === 'grammar') {
+      steps.push({ type: 'grammar', grammar: ex.grammar });
+      shuffle(ex.grammar.examples).forEach(s => steps.push({ type: 'order', sentence: s, graded: true }));
+      ex.grammar.examples.slice(0, 2).forEach(s => steps.push({ type: 'sentence_meaning', sentence: s, pool: ex.grammar.examples.concat(lesson.sentences || []), graded: true }));
     }
-    (lesson.sentences || []).forEach(s => steps.push({ type: 'order', sentence: s, graded: true }));
-    // Ôn nhanh cuối bài
-    sample(words, Math.min(3, words.length)).forEach((w, k) => {
-      steps.push({ type: ['meaning_hanzi', 'listen_meaning', 'hanzi_meaning'][k % 3], word: w, graded: true });
-    });
+
+    if (part.kind === 'dialogue') {
+      steps.push({ type: 'dialogue', lines: ex.dialogue });
+      sample(ex.dialogue.filter(l => l.h.length > 3), 3).forEach(l => steps.push({ type: 'line_meaning', line: l, lines: ex.dialogue, graded: true }));
+    }
+
+    if (part.kind === 'test') {
+      sample(words, Math.min(8, words.length)).forEach((w, k) => steps.push(quizFor(lesson, w, k + 1)));
+      if (words.length >= 4) steps.push({ type: 'match', words: sample(words, 4), graded: true });
+      sample(lesson.sentences || [], 2).forEach(s => steps.push({ type: 'order', sentence: s, graded: true }));
+      if (ex.dialogue) sample(ex.dialogue.filter(l => l.h.length > 3), 1).forEach(l => steps.push({ type: 'line_meaning', line: l, lines: ex.dialogue, graded: true }));
+    }
     return steps;
   }
 
   /* ---------- Trạng thái phiên học ---------- */
   let S = null;
 
-  function start(lesson, handlers) {
+  function start(lesson, part, handlers) {
     S = {
       lesson,
-      steps: buildSteps(lesson),
+      part,
+      startedAt: Date.now(),
+      steps: buildPartSteps(lesson, part),
       idx: 0,
       graded: 0,
       correct: 0,
@@ -79,13 +100,14 @@ window.LessonPlayer = (function () {
 
   function quit() {
     if (!S) return;
-    if (!confirm('Thoát bài học? Kết quả bài này sẽ không được lưu.')) return;
+    if (!confirm('Thoát? Kết quả phần này sẽ không được lưu.')) return;
     end();
     S.handlers.onQuit();
   }
 
   function end() {
     if (window.speechSynthesis) speechSynthesis.cancel();
+    if (S && S.startedAt) { Store.addStudy(Math.round((Date.now() - S.startedAt) / 1000)); S.startedAt = 0; }
     document.body.classList.remove('in-lesson');
   }
 
@@ -223,13 +245,21 @@ window.LessonPlayer = (function () {
   const RENDER = {
     intro(step, body, foot) {
       const l = S.lesson;
+      const pt = S.part;
+      const info = {
+        vocab: `${pt.words.length} từ mới`,
+        grammar: 'Thầy Bảo Bảo giảng 1 điểm ngữ pháp',
+        dialogue: 'Nghe hội thoại và trả lời câu hỏi',
+        test: 'Tổng hợp kiến thức cả bài'
+      }[pt.kind] || '';
       body.innerHTML = `
         <div class="intro">
           ${Characters.panda('talk', 120)}
           <div class="bubble">
-            <div class="bubble-title">${esc(l.title)}</div>
-            <p>${esc(l.intro || '')}</p>
-            <p class="muted">${l.words.length} từ mới${l.sentences ? ` · ${l.sentences.length} câu` : ''}</p>
+            <div class="bubble-sup">${esc(l.title)}</div>
+            <div class="bubble-title">${esc(pt.title)}</div>
+            <p>${esc(pt.kind === 'vocab' && pt.id === 'v1' ? (l.intro || '') : pt.sub)}</p>
+            <p class="muted">${info}</p>
           </div>
         </div>`;
       foot.innerHTML = '<button class="btn primary block" id="lsGo">Bắt đầu</button>';
@@ -377,6 +407,106 @@ window.LessonPlayer = (function () {
       });
     },
 
+    grammar(step, body, foot) {
+      const g = step.grammar;
+      body.innerHTML = `
+        <div class="q-title">Ngữ pháp</div>
+        <div class="teacher">
+          ${Characters.panda('talk', 64)}
+          <div class="bubble"><p>${esc(g.explain)}</p></div>
+        </div>
+        <div class="card formula">
+          <div class="ex-label">Công thức</div>
+          ${g.formula.split('\n').map(f => `<div class="formula-line hz">${esc(f)}</div>`).join('')}
+        </div>
+        <div class="ex-label" style="margin:16px 4px 8px">Ví dụ</div>
+        ${g.examples.map(e => `
+          <div class="card example">
+            <div class="hz">${esc(e.h.join(''))}</div>
+            <div class="py small">${esc(e.p)}</div>
+            <div class="vi small">${esc(e.v)}</div>
+            <button class="speaker sm" data-say="${esc(e.h.join(''))}">🔊</button>
+          </div>`).join('')}`;
+      bindSpeakers(body);
+      foot.innerHTML = '<button class="btn primary block" id="lsNext">Luyện tập</button>';
+      $('#lsNext').onclick = next;
+    },
+
+    dialogue(step, body, foot) {
+      let showPy = true, showVi = true, playing = false;
+      body.innerHTML = `
+        <div class="q-title">Bài khóa</div>
+        <div class="dl-tools">
+          <button class="pill on" id="dlPy">Pinyin</button>
+          <button class="pill on" id="dlVi">Dịch</button>
+          <button class="pill play" id="dlPlay">▶ Nghe cả bài</button>
+        </div>
+        <div class="dialogue">
+          ${step.lines.map((l, i) => {
+            const sp = SPEAKERS[l.s] || SPEAKERS.li;
+            return `
+            <div class="line ${sp.side}" data-i="${i}">
+              <div class="line-ava">${Characters.avatar(l.s, 40)}<span>${esc(sp.name)}</span></div>
+              <button class="line-bubble" data-i="${i}">
+                <div class="py small">${esc(l.p)}</div>
+                <div class="hz">${esc(l.h)}</div>
+                <div class="vi small">${esc(l.v)}</div>
+              </button>
+            </div>`;
+          }).join('')}
+        </div>`;
+      const dl = body.querySelector('.dialogue');
+      const say = async i => {
+        dl.querySelectorAll('.line').forEach(x => x.classList.toggle('active', +x.dataset.i === i));
+        await TTS.speak(step.lines[i].h);
+      };
+      body.querySelectorAll('.line-bubble').forEach(b => b.onclick = () => { playing = false; say(+b.dataset.i); });
+      $('#dlPy').onclick = e => { showPy = !showPy; e.target.classList.toggle('on', showPy); dl.classList.toggle('no-py', !showPy); };
+      $('#dlVi').onclick = e => { showVi = !showVi; e.target.classList.toggle('on', showVi); dl.classList.toggle('no-vi', !showVi); };
+      $('#dlPlay').onclick = async () => {
+        if (playing) { playing = false; return; }
+        playing = true;
+        for (let i = 0; i < step.lines.length && playing && document.body.contains(dl); i++) {
+          await say(i);
+          await new Promise(r => setTimeout(r, 350));
+        }
+        playing = false;
+      };
+      foot.innerHTML = '<button class="btn primary block" id="lsNext">Trả lời câu hỏi</button>';
+      $('#lsNext').onclick = () => { playing = false; next(); };
+    },
+
+    line_meaning(step, body, foot) {
+      const l = step.line;
+      const sp = SPEAKERS[l.s] || SPEAKERS.li;
+      const others = shuffle(step.lines.filter(x => x.v !== l.v)).slice(0, 3);
+      const opts = shuffle([l, ...others]);
+      choiceQuiz({
+        step, body, foot,
+        prompt: { title: `${sp.name} nói gì?`, html: `<div class="line-ava big">${Characters.avatar(l.s, 72)}</div><button class="speaker huge" data-say="${esc(l.h)}">🔊</button>` },
+        options: opts.map(o => Object.assign({ cls: 'wide' }, o)),
+        label: o => esc(o.v),
+        isCorrect: o => o.v === l.v,
+        correctText: `${esc(l.h)}<br><span class="small">${esc(l.v)}</span>`
+      });
+      setTimeout(() => TTS.speak(l.h), 250);
+    },
+
+    sentence_meaning(step, body, foot) {
+      const s = step.sentence;
+      const others = shuffle(step.pool.filter(x => x.v !== s.v)).slice(0, 3);
+      const opts = shuffle([s, ...others]);
+      choiceQuiz({
+        step, body, foot,
+        prompt: { title: 'Câu này nghĩa là gì?', html: `<div class="hz mid">${esc(s.h.join(''))}</div><button class="speaker sm" data-say="${esc(s.h.join(''))}">🔊</button>` },
+        options: opts.map(o => Object.assign({ cls: 'wide' }, o)),
+        label: o => esc(o.v),
+        isCorrect: o => o.v === s.v,
+        correctText: esc(s.v),
+        speakAfter: s.h.join('')
+      });
+    },
+
     order(step, body, foot) {
       body.classList.remove('locked');
       const s = step.sentence;
@@ -406,32 +536,35 @@ window.LessonPlayer = (function () {
     }
   };
 
-  /* ---------- Kết thúc bài ---------- */
+  /* ---------- Kết thúc một phần ---------- */
   function finish() {
     const pct = S.graded ? Math.round((S.correct / S.graded) * 100) : 100;
-    const stars = pct >= 90 ? 3 : pct >= 70 ? 2 : 1;
-    Store.finishLesson(S.lesson.id, stars, pct, S.lesson.words, S.wrong);
-    SFX.done();
-    const scr = $('#screen');
     const lesson = S.lesson;
+    const part = S.part;
+    const res = Store.finishPart(lesson, part.id, pct, part.words, S.wrong);
+    end();
+    SFX.done();
+    const rec = Store.lesson(lesson.id);
+    const scr = $('#screen');
     scr.innerHTML = `
       <div class="result">
-        ${Characters.panda('happy', 140)}
-        <h2>Hoàn thành bài học!</h2>
-        <div class="stars">${[1, 2, 3].map(i => `<span class="${i <= stars ? 'on' : ''}">★</span>`).join('')}</div>
+        ${Characters.panda('happy', 130)}
+        <h2>${res.completedNow ? 'Hoàn thành bài học!' : 'Hoàn thành!'}</h2>
+        <p class="muted">${esc(lesson.title)} · ${esc(part.title)}</p>
+        ${res.completedNow ? `<div class="stars">${[1, 2, 3].map(i => `<span class="${i <= rec.stars ? 'on' : ''}">★</span>`).join('')}</div>` : ''}
         <div class="stats">
           <div><b>${pct}%</b><span>Chính xác</span></div>
-          <div><b>${lesson.words.length}</b><span>Từ mới</span></div>
-          <div><b>+${10 + stars * 5}</b><span>XP</span></div>
+          <div><b>${part.words.length || '—'}</b><span>Từ</span></div>
+          <div><b>+${res.xp}</b><span>XP</span></div>
         </div>
+        ${res.completedNow ? '<p class="unlock">🔓 Đã mở khóa bài tiếp theo</p>' : ''}
         ${S.wrong.size ? `<p class="muted">Từ cần ôn thêm: <span class="hz">${[...S.wrong].map(esc).join('、')}</span></p>` : ''}
         <button class="btn primary block" id="rsNext">Tiếp tục</button>
-        <button class="btn ghost block" id="rsAgain">Học lại</button>
+        <button class="btn ghost block" id="rsAgain">Làm lại</button>
       </div>`;
-    end();
     const handlers = S.handlers;
     $('#rsNext').onclick = () => handlers.onDone();
-    $('#rsAgain').onclick = () => start(lesson, handlers);
+    $('#rsAgain').onclick = () => start(lesson, part, handlers);
   }
 
   return { start, distractors, shuffle };

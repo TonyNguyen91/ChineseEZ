@@ -1,5 +1,25 @@
 # Progress — ChineseEZ
 
+## Phiên 2026-12-06 20:30 — v1.0.0
+### ✅ Đã làm
+- GitHub Pages đã bật: https://tonynguyen91.github.io/ChineseEZ/
+- v1.0.0: làm lại giao diện tối kiểu SuperChinese (lộ trình nền núi sông, thanh trên cấp độ/huy chương/chuỗi ngày, thanh mục tiêu 15 phút + nút Ôn tập).
+- Trang chi tiết bài 6 phần; soạn 13 điểm ngữ pháp + 13 bài khóa; dạng bài ngữ pháp, bài khóa, câu hỏi hiểu hội thoại.
+- Store v2 (tiến độ theo phần, thời gian học, chuỗi ngày) + tự chuyển dữ liệu v1.
+- Test tự động: 18 bài × mọi phần, chuyển dữ liệu v1, ôn tập, sao lưu — không lỗi JS.
+### 🔄 Đang dở
+- Phần "Luyện nói" trong trang chi tiết bài và tab Luyện nói, Sổ từ: chưa làm (hiện "Sắp có").
+### 🐞 Lỗi còn tồn
+- Tag v0.1.0 → v1.0.0 chưa lên GitHub (proxy cloud chặn push tag).
+- Chưa thử trên điện thoại thật sau khi đổi giao diện.
+### ➡️ Bước tiếp theo
+1. Tung thử v1.0.0 trên điện thoại, góp ý giao diện.
+2. Feature 3 — Luyện nói chấm điểm (phần "Luyện nói" của mỗi bài + tab Luyện nói).
+3. Feature 6 — video bài giảng hoạt hình, khẩu hình nhân vật.
+4. PWA (manifest + service worker), Sổ từ vựng, luyện viết chữ Hán.
+### 📝 Ghi chú cho phiên sau
+- Test: `python3 -m http.server 8765` trong repo; script Playwright `run2.py` (luồng bản đồ → chi tiết → phần), `review.py`, `backup.py`, `migrate.py` ở `/home/claude/test` (ngoài repo).
+
 ## Phiên 2026-12-06 19:45 — v0.5.0
 ### ✅ Đã làm
 - v0.3.0: đủ 149 từ HSK1, 13 bài theo chủ đề (4 phần); sửa lỗi đáp án nhiễu trùng chữ.

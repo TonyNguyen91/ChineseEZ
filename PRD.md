@@ -253,3 +253,4 @@
 | 2026-12-06 | app v0.4.0 — Feature 4 Ôn tập thông minh hoàn thành | Claude |
 | 2026-12-06 | app v0.5.0 — Feature 5 Sao lưu tiến độ hoàn thành | Claude |
 | 2026-12-06 | v1.3 — giao diện kiểu SuperChinese: lộ trình nền phong cảnh tối, thanh trên (cấp độ, huy chương, chuỗi ngày), mục tiêu ngày 15 phút, trang chi tiết bài 6 phần (Từ vựng 1-2, Ngữ pháp, Bài khóa, Kiểm tra, Luyện nói) | Claude + Tung |
+| 2026-12-06 | app v1.0.0 — giao diện kiểu SuperChinese + trang chi tiết bài 6 phần + ngữ pháp & bài khóa 13 bài | Claude |
