@@ -1,6 +1,6 @@
 # Progress — ChineseEZ
 
-## Phiên 2026-12-06 20:30 — v1.0.0
+## Phiên 2026-12-06 19:40 — v1.0.0 (bàn giao)
 ### ✅ Đã làm
 - GitHub Pages đã bật: https://tonynguyen91.github.io/ChineseEZ/
 - v1.0.0: làm lại giao diện tối kiểu SuperChinese (lộ trình nền núi sông, thanh trên cấp độ/huy chương/chuỗi ngày, thanh mục tiêu 15 phút + nút Ôn tập).
@@ -19,6 +19,10 @@
 4. PWA (manifest + service worker), Sổ từ vựng, luyện viết chữ Hán.
 ### 📝 Ghi chú cho phiên sau
 - Test: `python3 -m http.server 8765` trong repo; script Playwright `run2.py` (luồng bản đồ → chi tiết → phần), `review.py`, `backup.py`, `migrate.py` ở `/home/claude/test` (ngoài repo).
+- Mở phiên mới: đọc `memory.md`, `Progress.md`, `PRD.md` (PRD v1.3 đã duyệt), chạy `git status` + `git log --oneline -5`.
+- Phiên trước làm từ bản clone trên cloud rồi chép file về `D:\Github\ChineseEZ` — thư mục này CHƯA phải git repo. Nên `git clone https://github.com/TonyNguyen91/ChineseEZ` lại (hoặc `git init` + `git remote add origin` + `git fetch` + `git reset --hard origin/main`) trước khi làm tiếp.
+- Tag v0.1.0 … v1.0.0 chưa có trên GitHub: tạo lại từ máy nhà bằng `git tag` theo commit trong `CHANGELOG.md`, rồi `git push --tags`.
+- Feature 3 (Luyện nói) cần thử trên Chrome Android thật: SpeechRecognition zh-CN cần internet; có thể vướng micro khi ghi âm + nhận dạng cùng lúc (xem PRD mục ⑤).
 
 ## Phiên 2026-12-06 19:45 — v0.5.0
 ### ✅ Đã làm
