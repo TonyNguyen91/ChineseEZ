@@ -1,5 +1,5 @@
 /* ChineseEZ — điều hướng & màn hình chính */
-const APP_VERSION = '1.7.0';
+const APP_VERSION = '1.8.0';
 window.APP_VERSION = APP_VERSION;
 
 (function () {
@@ -60,7 +60,7 @@ window.APP_VERSION = APP_VERSION;
     const m = medal(xp);
     const mins = Store.todayMinutes();
     const streak = Store.streak();
-    const level = nextLesson.chapter === 'py' ? 'PY' : nextLesson.chapter.startsWith('h2') ? 'L2' : 'L1';
+    const level = nextLesson.chapter === 'py' ? 'PY' : nextLesson.chapter.startsWith('h3') ? 'L3' : nextLesson.chapter.startsWith('h2') ? 'L2' : 'L1';
     const scr = $('#screen');
     scr.innerHTML = `
       <div class="learn">

@@ -1,10 +1,10 @@
 /* Service Worker — chạy offline. Khi đổi bản app: tăng VERSION (cùng số với file VERSION). */
-const VERSION = '1.7.0';
+const VERSION = '1.8.0';
 const CACHE = 'chineseez-' + VERSION;
 const FILES = [
   './', 'index.html', 'manifest.webmanifest', 'css/style.css',
   'img/landscape.svg', 'img/icon-192.png', 'img/icon-512.png', 'img/icon-maskable-512.png', 'img/apple-touch-icon.png',
-  'js/data/course.js', 'js/data/course-hsk2.js', 'js/data/lessons-extra.js', 'js/data/lessons-extra-hsk2.js', 'js/data/videos.js', 'js/data/strokes.js',
+  'js/data/course.js', 'js/data/course-hsk2.js', 'js/data/course-hsk3.js', 'js/data/lessons-extra.js', 'js/data/lessons-extra-hsk2.js', 'js/data/lessons-extra-hsk3.js', 'js/data/videos.js', 'js/data/strokes.js',
   'js/pinyin.js', 'js/store.js', 'js/tts.js', 'js/sfx.js', 'js/characters.js',
   'js/exercises.js', 'js/review.js', 'js/speech.js', 'js/speak.js', 'js/video.js', 'js/writer.js', 'js/words.js', 'js/app.js'
 ];

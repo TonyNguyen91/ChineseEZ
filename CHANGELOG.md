@@ -1,5 +1,12 @@
 # Changelog — ChineseEZ
 
+## [1.8.0] — 2026-12-09
+- **Lộ trình HSK3:** thêm 5 chương (HSK3 · Phần 1–5), 20 bài, 290 từ mới của HSK3 (phủ đủ danh sách HSK3; từ đã học ở HSK1–2 không lặp lại), nối tiếp sau HSK2.
+- Mỗi bài đủ 6 phần: Từ vựng 1–2, Ngữ pháp (20 điểm ngữ pháp HSK3: 又…又…, 一…就…, 先…然后…, 跟…一样, bổ ngữ xu hướng, 是…的, 越来越, 一边…一边…, 对…感兴趣, bổ ngữ kết quả, bổ ngữ thời lượng, 应该/必须/不用, câu chữ 把 và 被, 如果…就…, 除了…以外, cách nói giờ 刻/半/差, 越…越…), Bài khóa (nhiều tình huống công việc: họp, bàn với khách, khuôn mẫu, kiểm tra mẫu), Kiểm tra, Luyện nói.
+- Video bài giảng cho 20 bài mới (tổng 50 bài). Dữ liệu nét luyện viết mở rộng từ 354 lên 618 chữ (đủ mọi chữ trong khóa học).
+- Huy hiệu cấp độ hiện **L3** khi đang học HSK3.
+- File mới: `js/data/course-hsk3.js`, `js/data/lessons-extra-hsk3.js`.
+
 ## [1.7.0] — 2026-12-06
 - **Lộ trình HSK2:** thêm 4 chương (HSK2 · Phần 1–4), 12 bài, 151 từ mới của HSK2 (không lặp từ HSK1), nối tiếp sau HSK1 trên bản đồ. Chủ đề hướng công việc: một ngày làm việc, gia đình, sức khỏe, hỏi đường, đi công tác, màu sắc & thời tiết, gọi món, mua bán, so sánh, ở công ty, lớp học & kỳ thi, lý do & mong muốn.
 - Mỗi bài đủ 6 phần như HSK1: Từ vựng 1–2 (kèm câu ví dụ), Ngữ pháp (12 điểm ngữ pháp HSK2: 正在/已经…了, 离/往, 从…到…, 比, 过, 得, 让/给, 别, 因为…所以…, 虽然…但是…), Bài khóa (hội thoại với Lý Na, quản lý Vương, nhân viên khách sạn/nhà hàng), Kiểm tra, Luyện nói.
