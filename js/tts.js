@@ -3,7 +3,7 @@
  * - Câu tiếng Việt có lẫn chữ Hán: tự tách, phần chữ Hán đọc bằng giọng Trung, phần còn lại bằng giọng Việt.
  * - Ký hiệu pinyin trong câu tiếng Việt viết dạng {b} hoặc {ma=妈}: giọng Trung đọc âm mẫu chuẩn (b → 玻 bō)
  *   thay vì để giọng Việt đánh vần chữ cái. Hiển thị dùng TTS.plain(text) → "b", "ma".
- * - Máy không có giọng tiếng Việt: không đọc phần tiếng Việt bằng giọng sai (chỉ hiện chữ), báo một lần. */
+ * - Không thấy giọng tiếng Việt trong danh sách: vẫn đọc với lang vi-VN (Android tự chọn giọng); người dùng có thể tắt giọng Việt. */
 window.TTS = (function () {
   const synth = window.speechSynthesis;
   const PREF_KEY = 'chineseez.voice';
@@ -142,12 +142,13 @@ window.TTS = (function () {
       if (my !== token) return resolve();
       const isZh = lang === 'zh';
       const voice = isZh ? zhVoice : viVoice;
-      // Đã có danh sách giọng mà thiếu giọng Việt → không đọc bằng giọng sai, chỉ chờ cho kịp đọc phụ đề
-      if (!isZh && !voice && voices.length) {
-        warn('vi');
+      // Người dùng tắt giọng Việt → chỉ chờ cho kịp đọc phụ đề.
+      // Không thấy giọng Việt trong danh sách vẫn đọc với lang vi-VN: Chrome Android thường không liệt kê đủ giọng
+      // nhưng dịch vụ giọng nói của máy (Google) vẫn đọc được tiếng Việt.
+      if (!isZh && prefs().viOff) {
         return setTimeout(resolve, Math.min(6000, Math.max(600, text.length * 55 / rate)));
       }
-      if (isZh && !voice && voices.length) warn('zh');
+      if (!voice && voices.length) warn(lang);
       if (!isZh) text = text.replace(/\s&\s/g, ' và ').replace(/[·•]/g, ',').replace(/…/g, ' ');
       const u = new SpeechSynthesisUtterance(text);
       u.lang = voice ? voice.lang : (isZh ? 'zh-CN' : 'vi-VN');
@@ -199,6 +200,12 @@ window.TTS = (function () {
     return voices.filter(v => fn(v) >= 0).sort((a, b) => fn(b) - fn(a));
   }
 
+  function setViOff(off) {
+    const p = prefs();
+    if (off) p.viOff = true; else delete p.viOff;
+    try { localStorage.setItem(PREF_KEY, JSON.stringify(p)); } catch (e) { /* bỏ qua */ }
+  }
+
   function setVoice(lang, name) {
     const p = prefs();
     if (name) p[lang] = name; else delete p[lang];
@@ -214,6 +221,8 @@ window.TTS = (function () {
     slow: text => speak(text, { rate: 0.55 }),
     list,
     setVoice,
+    setViOff,
+    get viOff() { return !!prefs().viOff; },
     current: lang => { pickVoices(); return lang === 'vi' ? viVoice : zhVoice; },
     set onMissing(fn) { onMissing = fn; },
     get supported() { return !!synth; },

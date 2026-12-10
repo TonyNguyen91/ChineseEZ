@@ -108,10 +108,12 @@ window.Pron = (function () {
   function voiceSelect(lang) {
     const list = TTS.list(lang);
     const cur = TTS.current(lang);
-    if (!list.length) return '<div class="pr-missing">Chưa có giọng nào</div>';
-    return `<select class="pr-sel" data-lang="${lang}">
-      ${list.map(v => `<option value="${esc(v.name)}"${cur && cur.name === v.name ? ' selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}
-    </select>`;
+    const off = lang === 'vi' && TTS.viOff;
+    const opts = list.map(v => `<option value="${esc(v.name)}"${!off && cur && cur.name === v.name ? ' selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`);
+    if (!list.length) opts.push(`<option value=""${off ? '' : ' selected'}>Giọng mặc định của máy</option>`);
+    if (lang === 'vi') opts.push(`<option value="__off"${off ? ' selected' : ''}>Tắt — chỉ hiện chữ lời giảng</option>`);
+    const note = !list.length ? `<div class="pr-missing">Chrome không liệt kê giọng ${lang === 'vi' ? 'tiếng Việt' : 'tiếng Trung'} nào. App vẫn nhờ máy đọc bằng giọng mặc định — bấm Nghe thử: nếu nghe đúng thì dùng bình thường, nếu sai hãy cài giọng theo hướng dẫn bên dưới${lang === 'vi' ? ' hoặc chọn Tắt' : ''}.</div>` : '';
+    return `<select class="pr-sel" data-lang="${lang}">${opts.join('')}</select>${note}`;
   }
 
   function renderVoice(body) {
@@ -135,9 +137,13 @@ window.Pron = (function () {
           <li>Bấm ⚙️ → <b>Cài đặt dữ liệu giọng nói</b> → tải <b>Tiếng Trung (Trung Quốc)</b> và <b>Tiếng Việt</b>.</li>
           <li>Đóng hẳn Chrome rồi mở lại app.</li>
         </ol>
-        <p class="muted small">Nếu máy chưa có giọng tiếng Việt, app sẽ không đọc lời giảng bằng giọng nước ngoài nữa mà chỉ hiện chữ.</p>
+        <p class="muted small">Nếu nghe lời giảng tiếng Việt bị đọc bằng giọng nước ngoài, chọn “Tắt — chỉ hiện chữ lời giảng” ở ô giọng tiếng Việt; phần tiếng Trung vẫn đọc bình thường.</p>
       </div>`;
     body.querySelectorAll('.pr-sel').forEach(s => s.onchange = () => {
+      if (s.dataset.lang === 'vi') {
+        TTS.setViOff(s.value === '__off');
+        if (s.value === '__off') return;
+      }
       TTS.setVoice(s.dataset.lang, s.value);
       if (s.dataset.lang === 'zh') TTS.speak('你好，我是宝宝老师。');
       else TTS.speak('Xin chào, mình là thầy Bảo Bảo.', { lang: 'vi-VN' });

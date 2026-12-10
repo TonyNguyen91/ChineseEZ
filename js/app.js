@@ -1,5 +1,5 @@
 /* ChineseEZ — điều hướng & màn hình chính */
-const APP_VERSION = '1.9.0';
+const APP_VERSION = '1.9.1';
 window.APP_VERSION = APP_VERSION;
 
 (function () {
@@ -295,7 +295,7 @@ window.APP_VERSION = APP_VERSION;
         </div>
         <div class="card list">
           <div class="row"><span>Giọng đọc tiếng Trung</span><b>${TTS.hasChinese ? 'Có ✓' : 'Chưa có'}</b></div>
-          <div class="row"><span>Giọng đọc tiếng Việt</span><b>${TTS.hasVietnamese ? 'Có ✓' : 'Chưa có'}</b></div>
+          <div class="row"><span>Giọng đọc tiếng Việt</span><b>${TTS.viOff ? 'Đã tắt' : TTS.hasVietnamese ? 'Có ✓' : 'Mặc định của máy'}</b></div>
           <div class="row"><span>Luyện nói (micro)</span><b>${Speech.support().ok ? 'Hỗ trợ ✓' : 'Chưa hỗ trợ'}</b></div>
           <div class="row"><span>Chạy offline</span><b>${'serviceWorker' in navigator && navigator.serviceWorker.controller ? 'Sẵn sàng ✓' : 'Chưa bật'}</b></div>
           <div class="row" id="verRow"><span>Phiên bản</span><b>v${APP_VERSION}${Store.dev() ? ' · DEV' : ''}</b></div>
@@ -404,11 +404,6 @@ window.APP_VERSION = APP_VERSION;
     b.onclick = () => show(b.dataset.tab);
   });
   window.addEventListener('store-change', updateBadge);
-
-  // Máy thiếu giọng đọc → báo một lần, chỉ chỗ cài
-  TTS.onMissing = lang => toast(lang === 'vi'
-    ? 'Máy chưa có giọng tiếng Việt nên lời giảng chỉ hiện chữ. Cài thêm ở Tôi → Chọn giọng đọc.'
-    : 'Máy chưa có giọng tiếng Trung chuẩn. Xem hướng dẫn ở Tôi → Chọn giọng đọc.', 'bad');
 
   // Giọng đọc tải chậm trên một số máy → vẽ lại banner khi có
   if (window.speechSynthesis) {

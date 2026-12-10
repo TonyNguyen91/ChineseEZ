@@ -1,5 +1,9 @@
 # Changelog — ChineseEZ
 
+## [1.9.1] — 2026-12-10
+- **Sửa lỗi:** bản 1.9.0 bỏ qua toàn bộ lời giảng tiếng Việt khi Chrome không liệt kê giọng tiếng Việt (xảy ra trên Chrome Android dù máy vẫn đọc được). Giờ app luôn nhờ máy đọc tiếng Việt bằng giọng mặc định, không còn báo "máy không có giọng".
+- Chọn giọng đọc: ô giọng tiếng Việt có thêm "Giọng mặc định của máy" và "Tắt — chỉ hiện chữ lời giảng" (cho máy đọc tiếng Việt bằng giọng nước ngoài).
+
 ## [1.9.0] — 2026-12-10
 - **Sửa giọng đọc nghe lạ:** lời giảng tiếng Việt có lẫn chữ Hán (vd “Câu với 是”) giờ tự tách, chữ Hán đọc bằng giọng Trung, phần còn lại bằng giọng Việt — trước đây giọng Việt đọc cả chữ Hán.
 - Ký hiệu pinyin trong lời giảng (b, p, zh, ü…) không còn bị giọng Việt đánh vần như chữ cái (“bê”, “pê”); giọng Trung đọc âm mẫu chuẩn theo cách dạy của Trung Quốc: b → 玻 bō, p → 坡 pō, zh → 知 zhī…

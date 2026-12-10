@@ -615,6 +615,6 @@ body.in-lesson #tabbar { display: none; }
 .pr-voice { margin-bottom: 10px; display: flex; flex-direction: column; gap: 8px; }
 .pr-vl { font-weight: 700; }
 .pr-sel { width: 100%; padding: 10px; border-radius: 10px; background: var(--card-2); color: var(--ink); border: 1px solid var(--line); font-size: 14px; }
-.pr-missing { color: var(--bad); font-size: 14px; }
+.pr-missing { color: #FFE29A; font-size: 13px; line-height: 1.45; }
 .pr-guide ol { margin: 8px 0; padding-left: 20px; font-size: 14px; line-height: 1.5; }
 .pr-pair .pill { background: var(--card-2); color: var(--ink); }
