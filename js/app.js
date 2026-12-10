@@ -1,5 +1,5 @@
 /* ChineseEZ — điều hướng & màn hình chính */
-const APP_VERSION = '1.8.0';
+const APP_VERSION = '1.9.0';
 window.APP_VERSION = APP_VERSION;
 
 (function () {
@@ -183,6 +183,12 @@ window.APP_VERSION = APP_VERSION;
               <span class="part-txt"><b>Video bài giảng</b><span>Thầy Bảo Bảo giảng bài · ${Store.videoSeen(id) ? 'xem lại' : 'xem trước khi học'}</span></span>
               <span class="part-state">${Store.videoSeen(id) ? '<i class="ok">✓</i>' : '<i class="tag-new">MỚI</i>'}</span>
             </button>` : ''}
+          ${lesson.type === 'pinyin' ? `
+            <button class="part-row" id="dtPron">
+              <span class="part-ico" style="background:#8E7CF6">🗣</span>
+              <span class="part-txt"><b>Bảng phát âm chuẩn</b><span>Nghe mẫu ${esc((lesson.sounds || []).join(' · ') || 'thanh điệu')} và mẹo phát âm</span></span>
+              <span class="part-state"><i class="go">›</i></span>
+            </button>` : ''}
           ${parts.map(p => {
             const st = PART_STYLE[p.kind];
             const r = Store.part(id, p.id);
@@ -204,6 +210,8 @@ window.APP_VERSION = APP_VERSION;
     const back = () => renderDetail(id);
     const vd = $('#dtVideo');
     if (vd) vd.onclick = () => Video.play(id, { onClose: back });
+    const pr = $('#dtPron');
+    if (pr) pr.onclick = () => Pron.open({ tab: (lesson.sounds && lesson.sounds.length) ? (window.PRON.initials.some(x => x.k === lesson.sounds[0]) ? 'initials' : 'finals') : 'tones', keys: lesson.sounds || [] });
     $('#screen').querySelectorAll('.part-row[data-part]').forEach(row => {
       row.onclick = () => {
         const part = parts.find(p => p.id === row.dataset.part);
@@ -287,6 +295,7 @@ window.APP_VERSION = APP_VERSION;
         </div>
         <div class="card list">
           <div class="row"><span>Giọng đọc tiếng Trung</span><b>${TTS.hasChinese ? 'Có ✓' : 'Chưa có'}</b></div>
+          <div class="row"><span>Giọng đọc tiếng Việt</span><b>${TTS.hasVietnamese ? 'Có ✓' : 'Chưa có'}</b></div>
           <div class="row"><span>Luyện nói (micro)</span><b>${Speech.support().ok ? 'Hỗ trợ ✓' : 'Chưa hỗ trợ'}</b></div>
           <div class="row"><span>Chạy offline</span><b>${'serviceWorker' in navigator && navigator.serviceWorker.controller ? 'Sẵn sàng ✓' : 'Chưa bật'}</b></div>
           <div class="row" id="verRow"><span>Phiên bản</span><b>v${APP_VERSION}${Store.dev() ? ' · DEV' : ''}</b></div>
@@ -300,7 +309,8 @@ window.APP_VERSION = APP_VERSION;
         <button class="btn ghost block" id="meExport">⬇️ Xuất tiến độ (file .json)</button>
         <button class="btn ghost block" id="meImport">⬆️ Nhập tiến độ từ file</button>
         <input type="file" id="meFile" accept=".json,application/json" hidden>
-        <button class="btn ghost block" id="meTest">🔊 Nghe thử giọng đọc</button>
+        <button class="btn ghost block" id="mePron">🗣 Bảng phát âm chuẩn</button>
+        <button class="btn ghost block" id="meTest">🔊 Chọn &amp; nghe thử giọng đọc</button>
         <button class="btn danger-ghost block" id="meReset">Xóa toàn bộ tiến độ</button>
       </section>
       <footer class="app-foot">ChineseEZ v${APP_VERSION}</footer>`;
@@ -320,7 +330,8 @@ window.APP_VERSION = APP_VERSION;
     };
     const devOff = $('#devOff');
     if (devOff) devOff.onclick = () => { Store.setDev(false); toast('Đã tắt chế độ nhà phát triển'); renderMe(); };
-    $('#meTest').onclick = () => TTS.speak('你好，我是宝宝老师。');
+    $('#mePron').onclick = () => Pron.open({ tab: 'tones' });
+    $('#meTest').onclick = () => Pron.open({ tab: 'voice', onClose: renderMe });
     $('#meExport').onclick = () => {
       const blob = new Blob([Store.exportJSON()], { type: 'application/json' });
       const a = document.createElement('a');
@@ -393,6 +404,11 @@ window.APP_VERSION = APP_VERSION;
     b.onclick = () => show(b.dataset.tab);
   });
   window.addEventListener('store-change', updateBadge);
+
+  // Máy thiếu giọng đọc → báo một lần, chỉ chỗ cài
+  TTS.onMissing = lang => toast(lang === 'vi'
+    ? 'Máy chưa có giọng tiếng Việt nên lời giảng chỉ hiện chữ. Cài thêm ở Tôi → Chọn giọng đọc.'
+    : 'Máy chưa có giọng tiếng Trung chuẩn. Xem hướng dẫn ở Tôi → Chọn giọng đọc.', 'bad');
 
   // Giọng đọc tải chậm trên một số máy → vẽ lại banner khi có
   if (window.speechSynthesis) {

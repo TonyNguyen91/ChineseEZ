@@ -106,7 +106,7 @@ window.LessonPlayer = (function () {
   }
 
   function end() {
-    if (window.speechSynthesis) speechSynthesis.cancel();
+    TTS.stop();
     if (S && S.startedAt) { Store.addStudy(Math.round((Date.now() - S.startedAt) / 1000)); S.startedAt = 0; }
     document.body.classList.remove('in-lesson');
   }
@@ -258,7 +258,7 @@ window.LessonPlayer = (function () {
           <div class="bubble">
             <div class="bubble-sup">${esc(l.title)}</div>
             <div class="bubble-title">${esc(pt.title)}</div>
-            <p>${esc(pt.kind === 'vocab' && pt.id === 'v1' ? (l.intro || '') : pt.sub)}</p>
+            <p>${esc(pt.kind === 'vocab' && pt.id === 'v1' ? TTS.plain(l.intro || '') : pt.sub)}</p>
             <p class="muted">${info}</p>
           </div>
         </div>`;

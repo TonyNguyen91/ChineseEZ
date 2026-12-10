@@ -1,5 +1,19 @@
 # Progress — ChineseEZ
 
+## Phiên 2026-12-10 — v1.9.0
+### ✅ Đã làm
+- Sửa giọng đọc nghe lạ (tách Việt/Trung, âm mẫu pinyin chuẩn, chọn giọng tốt nhất, chọn giọng thủ công), Bảng phát âm chuẩn, cảnh "Phát âm" trong video bài Pinyin.
+- Test Playwright với speechSynthesis giả lập: tách đoạn, chọn giọng, thiếu giọng Việt, video py2, Bảng phát âm 5 tab, tab Tôi — không lỗi JS.
+### 🔄 Đang dở
+- Không.
+### 🐞 Lỗi còn tồn
+- Chưa nghe thử trên điện thoại thật (headless không có giọng thật). Chất lượng phụ thuộc giọng cài trong máy.
+### ➡️ Bước tiếp theo
+1. Tung mở app trên điện thoại (bấm "tải lại" khi có bản mới), vào Tôi → Chọn & nghe thử giọng đọc, chọn giọng Google; xem lại video bài "Thanh mẫu b p m f".
+2. Nếu giọng máy vẫn chưa đạt: cân nhắc MP3 thu sẵn cho bảng phát âm (~60 âm).
+### 📝 Ghi chú cho phiên sau
+- Lời giảng tiếng Việt: ký hiệu pinyin viết `{b}`, hiển thị qua `TTS.plain()`.
+
 ## Phiên 2026-12-06 21:00 — v1.5.0 (bàn giao)
 ### ✅ Đã làm
 - v1.1.0 Luyện nói chấm điểm: nhận dạng zh-CN + ghi âm + đo thanh điệu, chấm từng chữ (xanh/vàng/đỏ), biểu đồ thanh điệu, nghe lại/so sánh, đọc to từ, nói theo câu, nhập vai hội thoại (bạn là Minh), phần Luyện nói trong bài + tab Luyện nói (điểm 7 ngày, từ yếu).

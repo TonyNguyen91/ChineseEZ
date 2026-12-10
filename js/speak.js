@@ -55,7 +55,7 @@ window.Speak = (function () {
   }
 
   function stopAll() {
-    if (window.speechSynthesis) speechSynthesis.cancel();
+    TTS.stop();
     if (S && S.ctl) { try { S.ctl.stop(); } catch (e) { /* ok */ } S.ctl = null; }
     if (S) S.token = (S.token || 0) + 1;
   }
@@ -171,7 +171,7 @@ window.Speak = (function () {
   function toggleMic(it) {
     if (S.busy) return;
     if (S.ctl) { S.ctl.stop(); return; } // bấm lần nữa để dừng
-    if (window.speechSynthesis) speechSynthesis.cancel();
+    TTS.stop();
     if (!navigator.onLine && !window.__SPEECH_MOCK) {
       micFooter(it, 'Cần internet để chấm phát âm. Bạn có thể bỏ qua lần này.');
       return;

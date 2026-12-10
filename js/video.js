@@ -58,7 +58,7 @@ window.Video = (function () {
   function close(finished) {
     if (!V) return;
     V.token += 1;
-    if (window.speechSynthesis) speechSynthesis.cancel();
+    TTS.stop();
     Store.addStudy(Math.round((Date.now() - V.startedAt) / 1000));
     Store.markVideo(V.id);
     document.body.classList.remove('in-lesson');
@@ -70,7 +70,7 @@ window.Video = (function () {
   function togglePause() {
     V.paused = !V.paused;
     $('#vdPlay').textContent = V.paused ? '▶' : '⏸';
-    if (V.paused) { V.interrupted = true; if (window.speechSynthesis) speechSynthesis.cancel(); }
+    if (V.paused) { V.interrupted = true; TTS.stop(); }
   }
 
   function goto(i) {
@@ -78,11 +78,11 @@ window.Video = (function () {
     V.beat = 0;
     V.paused = false;
     $('#vdPlay').textContent = '⏸';
-    if (window.speechSynthesis) speechSynthesis.cancel();
+    TTS.stop();
     run();
   }
   const jump = d => {
-    if (V.scene + d >= V.script.scenes.length) { V.token += 1; if (window.speechSynthesis) speechSynthesis.cancel(); return ending(); }
+    if (V.scene + d >= V.script.scenes.length) { V.token += 1; TTS.stop(); return ending(); }
     goto(V.scene + d);
   };
 
@@ -102,9 +102,9 @@ window.Video = (function () {
     if (!el) return;
     const who = Characters.nameOf(b.who);
     if (b.sub) {
-      el.innerHTML = `<div class="sub-who">${esc(who)}</div><div class="sub-h hz">${esc(b.sub.h)}</div><div class="sub-p">${esc(b.sub.p)}</div><div class="sub-v">${esc(b.sub.v)}</div>${b.lang === 'vi' ? `<div class="sub-line">${esc(b.say)}</div>` : ''}`;
+      el.innerHTML = `<div class="sub-who">${esc(who)}</div><div class="sub-h hz">${esc(b.sub.h)}</div><div class="sub-p">${esc(b.sub.p)}</div><div class="sub-v">${esc(b.sub.v)}</div>${b.lang === 'vi' ? `<div class="sub-line">${esc(TTS.plain(b.say))}</div>` : ''}`;
     } else {
-      el.innerHTML = `<div class="sub-who">${esc(who)}</div><div class="sub-line">${esc(b.say)}</div>`;
+      el.innerHTML = `<div class="sub-who">${esc(who)}</div><div class="sub-line">${esc(TTS.plain(b.say))}</div>`;
     }
   }
 
@@ -117,9 +117,8 @@ window.Video = (function () {
   }
 
   async function speakBeat(b) {
-    const rate = (b.lang === 'zh' ? 0.85 : 1) * V.speed;
-    const minMs = (b.say.length * (b.lang === 'zh' ? 260 : 75)) / V.speed;
-    await Promise.all([TTS.speak(b.say, { lang: b.lang === 'zh' ? 'zh-CN' : 'vi-VN', rate }), sleep(Math.min(minMs, 9000))]);
+    const minMs = (TTS.plain(b.say).length * (b.lang === 'zh' ? 260 : 75)) / V.speed;
+    await Promise.all([TTS.speak(b.say, { lang: b.lang === 'zh' ? 'zh-CN' : 'vi-VN', rate: b.rate, speed: V.speed }), sleep(Math.min(minMs, 9000))]);
   }
 
   /* Vòng chạy chính: duyệt từng cảnh, từng lời thoại */
@@ -151,6 +150,7 @@ window.Video = (function () {
         if (!alive()) return;
         setActors(sc, null, 'normal');
         await sleep(250 / V.speed);
+        if (!alive()) return; // đóng video trong lúc chờ → V đã null
       }
       V.scene += 1;
       V.beat = 0;
