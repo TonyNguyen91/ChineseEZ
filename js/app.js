@@ -1,5 +1,5 @@
 /* ChineseEZ — điều hướng & màn hình chính */
-const APP_VERSION = '1.9.1';
+const APP_VERSION = '1.9.2';
 window.APP_VERSION = APP_VERSION;
 
 (function () {
