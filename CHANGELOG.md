@@ -1,5 +1,8 @@
 # Changelog — ChineseEZ
 
+## [1.9.2] — 2026-12-10
+- **Sửa lỗi:** trên Chrome Android, vuốt xuống ở đầu màn hình làm hiện vòng tải lại và tải lại cả app (mất bài đang làm dở). Đã chặn pull-to-refresh bằng `overscroll-behavior-y` cho trang, vùng cuộn chính, thân bài học và hộp thoại.
+
 ## [1.9.1] — 2026-12-10
 - **Sửa lỗi:** bản 1.9.0 bỏ qua toàn bộ lời giảng tiếng Việt khi Chrome không liệt kê giọng tiếng Việt (xảy ra trên Chrome Android dù máy vẫn đọc được). Giờ app luôn nhờ máy đọc tiếng Việt bằng giọng mặc định, không còn báo "máy không có giọng".
 - Chọn giọng đọc: ô giọng tiếng Việt có thêm "Giọng mặc định của máy" và "Tắt — chỉ hiện chữ lời giảng" (cho máy đọc tiếng Việt bằng giọng nước ngoài).
