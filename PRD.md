@@ -58,7 +58,8 @@
 - ✅ Thanh tiến độ trong bài, phản hồi đúng/sai ngay (màu + âm báo), hiện đáp án đúng khi sai.
 - ✅ Câu sai được hỏi lại cuối bài.
 - ✅ Màn hình kết quả: % đúng, số sao, số từ mới, nút học tiếp / ôn lại.
-- ✅ Phát âm bằng giọng đọc có sẵn của máy (Web Speech API, `zh-CN`).
+- ✅ Phát âm bằng giọng đọc có sẵn của máy (Web Speech API, `zh-CN`), tự chọn giọng tốt nhất, người dùng chọn lại được.
+- ✅ Bảng phát âm chuẩn: thanh điệu, thanh mẫu, vận mẫu, cặp âm dễ nhầm, nghe âm mẫu + mẹo cho người Việt (v1.9.0).
 - ✅ Mỗi bài mở đầu bằng video bài giảng hoạt hình (xem Feature 6).
 
 #### Feature 3: Luyện nói chấm điểm (theo kiểu SuperChinese)
@@ -266,3 +267,4 @@
 | 2026-12-06 | app v1.6.0 — Chế độ nhà phát triển: mở khóa tất cả bài để thử nghiệm | Claude |
 | 2026-12-06 | app v1.7.0 — Lộ trình HSK2: 12 bài, 151 từ, ngữ pháp + bài khóa + video; dữ liệu nét 354 chữ | Claude + Tung |
 | 2026-12-09 | app v1.8.0 — Lộ trình HSK3: 20 bài, 290 từ, ngữ pháp + bài khóa + video | Claude + Tung |
+| 2026-12-10 | app v1.9.0 — Sửa giọng đọc (tách Việt/Trung, đọc âm mẫu pinyin chuẩn, chọn giọng) + Bảng phát âm chuẩn (thanh điệu, thanh mẫu, vận mẫu, cặp dễ nhầm) — Tung yêu cầu | Claude + Tung |

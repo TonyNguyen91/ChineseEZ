@@ -30,7 +30,7 @@ window.Review = (function () {
   }
 
   function exit() {
-    if (window.speechSynthesis) speechSynthesis.cancel();
+    TTS.stop();
     track();
     document.body.classList.remove('in-lesson');
     R.onExit();

@@ -3,7 +3,7 @@
 ## Thông tin dự án
 - Repo: https://github.com/TonyNguyen91/ChineseEZ (nhánh `main`)
 - Mục tiêu: web app học tiếng Trung trên điện thoại (Chrome Android) theo kiểu SuperChinese, cho người Việt đi làm, học từ con số 0, mục tiêu giao tiếp công việc.
-- Phiên bản hiện tại: 1.8.0
+- Phiên bản hiện tại: 1.9.0
 - Thư mục local của Tung: `D:\Github\ChineseEZ`
 
 ## Quyết định đã chốt
@@ -47,7 +47,8 @@
 - `img/landscape.svg` — nền phong cảnh lộ trình (lặp dọc)
 - `js/pinyin.js` — tách dấu thanh, số thanh, đặt dấu thanh, `syllables()` tách âm tiết
 - `js/store.js` — lưu tiến độ localStorage key `chineseez.v1` (data.version = 3): finishPart, addStudy/todayMinutes/streak, SRS, sao lưu, `speak` (lịch sử điểm nói), `videos` (đã xem), toggleStar, addXp
-- `js/tts.js` — giọng đọc máy zh-CN / vi-VN
+- `js/tts.js` — giọng đọc máy zh-CN / vi-VN: chấm điểm chọn giọng, tách câu Việt/Trung, `{b}`/`{ma=妈}` đọc âm mẫu, `TTS.plain()` để hiển thị, `TTS.stop()` để dừng (KHÔNG gọi speechSynthesis.cancel() trực tiếp)
+- `js/data/pron.js` — `PRON` bảng phát âm (tones/initials/finals/pairs, `PRON.find(k)`); `js/pron.js` — `Pron.open({tab, keys})` màn Bảng phát âm + chọn giọng
 - `js/sfx.js` — âm báo đúng/sai bằng Web Audio
 - `js/characters.js` — `panda(mood)`, `avatar(id,size,mood)`, `scene()`, `setMood()`; mood: normal/talk/happy/praise/encourage/think/wow/sad
 - `js/exercises.js` — `LessonPlayer.start(lesson, part, handlers)`: `buildPartSteps` theo loại phần (vocab/grammar/dialogue/test), các dạng bài tập, màn kết quả; xuất `distractors`, `shuffle`
@@ -77,3 +78,5 @@
 - [2026-12-06] v1.6.0: chế độ nhà phát triển (7 lần chạm dòng Phiên bản hoặc ?dev=1) mở khóa hết bài để thử nghiệm; cờ lưu riêng key `chineseez.dev`, không nằm trong tiến độ.
 - [2026-12-06] v1.7.0: HSK2 = 151 từ mới (bộ HSK 2.0, bỏ từ đã có ở HSK1), 12 bài/4 chương theo chủ đề công việc; dữ liệu nét strokes.js sinh lại từ gói npm hanzi-writer-data cho mọi chữ trong course (354 chữ). Thêm bài mới: thêm dữ liệu + chạy `node tools/gen-videos.js` + sinh lại strokes.
 - [2026-12-09] v1.8.0: HSK3 = 290 từ mới (đối chiếu đủ danh sách HSK3 2.0, từ đã có ở HSK1–2 hoặc chương Pinyin thì bỏ: 宾馆 欢迎 过 还 回 回答 口 马 米 长), 20 bài/5 chương; bài khóa thiên về công việc nhà máy.
+- [2026-12-10] v1.9.0: Tung thấy giọng đọc lúc học "rất lạ" → nguyên nhân: giọng Việt đánh vần ký hiệu pinyin (b, p…) và đọc chữ Hán lẫn trong lời giảng. Quy ước: trong lời giảng tiếng Việt (intro, sayTitle, mẹo PRON) viết ký hiệu pinyin dạng `{b}`; chữ Hán tự tách sang giọng Trung. Bài Pinyin có `sounds` (+ cảnh "Phát âm" trong video) và `sayTitle`.
+- [2026-12-10] Máy không có giọng vi-VN → không đọc lời giảng (chỉ hiện chữ) thay vì để giọng nước ngoài đọc tiếng Việt.

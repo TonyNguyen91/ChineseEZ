@@ -1,5 +1,15 @@
 # Changelog — ChineseEZ
 
+## [1.9.0] — 2026-12-10
+- **Sửa giọng đọc nghe lạ:** lời giảng tiếng Việt có lẫn chữ Hán (vd “Câu với 是”) giờ tự tách, chữ Hán đọc bằng giọng Trung, phần còn lại bằng giọng Việt — trước đây giọng Việt đọc cả chữ Hán.
+- Ký hiệu pinyin trong lời giảng (b, p, zh, ü…) không còn bị giọng Việt đánh vần như chữ cái (“bê”, “pê”); giọng Trung đọc âm mẫu chuẩn theo cách dạy của Trung Quốc: b → 玻 bō, p → 坡 pō, zh → 知 zhī…
+- Chọn giọng tốt nhất: ưu tiên giọng Google/Natural đúng tiếng Phổ thông (zh-CN), loại giọng Quảng Đông (zh-HK). Máy thiếu giọng tiếng Việt thì không đọc lời giảng bằng giọng nước ngoài nữa, chỉ hiện chữ và báo một lần cách cài.
+- **Bảng phát âm chuẩn** (mới): thanh điệu (so với dấu tiếng Việt), 21 thanh mẫu, 34 vận mẫu, 9 cặp âm dễ nhầm (b–p, zh–z, u–ü…), mỗi âm có chữ mẫu để nghe và mẹo phát âm cho người Việt. Mở ở tab Tôi hoặc trong trang bài Pinyin.
+- **Chọn giọng đọc:** tab Tôi → “Chọn & nghe thử giọng đọc” để đổi giọng Trung/Việt, kèm hướng dẫn cài giọng Google trên Android.
+- Video 4 bài Pinyin (b p m f · d t n l · g k h j q x · zh ch sh r z c s) có thêm cảnh **Phát âm**: thầy Bảo Bảo đọc mẫu từng âm 2 lần rồi giảng mẹo.
+- Sửa lỗi nhỏ: đóng video trong lúc chuyển câu không còn báo lỗi JS.
+- File mới: `js/data/pron.js`, `js/pron.js`.
+
 ## [1.8.0] — 2026-12-09
 - **Lộ trình HSK3:** thêm 5 chương (HSK3 · Phần 1–5), 20 bài, 290 từ mới của HSK3 (phủ đủ danh sách HSK3; từ đã học ở HSK1–2 không lặp lại), nối tiếp sau HSK2.
 - Mỗi bài đủ 6 phần: Từ vựng 1–2, Ngữ pháp (20 điểm ngữ pháp HSK3: 又…又…, 一…就…, 先…然后…, 跟…一样, bổ ngữ xu hướng, 是…的, 越来越, 一边…一边…, 对…感兴趣, bổ ngữ kết quả, bổ ngữ thời lượng, 应该/必须/不用, câu chữ 把 và 被, 如果…就…, 除了…以外, cách nói giờ 刻/半/差, 越…越…), Bài khóa (nhiều tình huống công việc: họp, bàn với khách, khuôn mẫu, kiểm tra mẫu), Kiểm tra, Luyện nói.

@@ -1,7 +1,8 @@
 /* Dữ liệu khóa học ChineseEZ
  * word: { h: chữ Hán, p: pinyin, v: nghĩa tiếng Việt, ex?: {h,p,v} câu ví dụ, say?: text đọc thay chữ }
  * sentence: { h: [các từ theo thứ tự], p: pinyin cả câu, v: nghĩa }
- * type 'pinyin' → có bài tập nhận diện thanh điệu
+ * type 'pinyin' → có bài tập nhận diện thanh điệu; sounds: các âm của bài (xem js/data/pron.js), sayTitle: tên bài để giọng đọc
+ * Trong intro/sayTitle: {b} = ký hiệu pinyin, giọng Trung đọc âm mẫu chuẩn (玻 bō); {ma=妈} = hiện "ma", đọc 妈
  */
 window.COURSE = {
   chapters: [
@@ -12,7 +13,7 @@ window.COURSE = {
       lessons: [
         {
           id: 'py1', type: 'pinyin', title: 'Bốn thanh điệu',
-          intro: 'Tiếng Trung có 4 thanh điệu và 1 thanh nhẹ. Cùng âm "ma" nhưng khác thanh là khác nghĩa!',
+          intro: 'Tiếng Trung có 4 thanh điệu và 1 thanh nhẹ. Cùng âm {ma=妈} nhưng khác thanh là khác nghĩa!',
           words: [
             { h: '妈', p: 'mā', v: 'mẹ' },
             { h: '麻', p: 'má', v: 'cây gai; tê' },
@@ -22,8 +23,9 @@ window.COURSE = {
           ]
         },
         {
-          id: 'py2', type: 'pinyin', title: 'Thanh mẫu b p m f',
-          intro: 'b – p khác nhau ở hơi bật ra: p bật hơi mạnh. f giống "ph" tiếng Việt.',
+          id: 'py2', type: 'pinyin', title: 'Thanh mẫu b p m f', sayTitle: 'Thanh mẫu {b}, {p}, {m}, {f}',
+          sounds: ['b', 'p', 'm', 'f'],
+          intro: '{b} và {p} khác nhau ở luồng hơi: {b} không bật hơi, {p} bật hơi mạnh. {f} đọc giống phụ âm đầu của chữ "phở".',
           words: [
             { h: '八', p: 'bā', v: 'số tám' },
             { h: '爸', p: 'bà', v: 'bố' },
@@ -34,8 +36,9 @@ window.COURSE = {
           ]
         },
         {
-          id: 'py3', type: 'pinyin', title: 'Thanh mẫu d t n l',
-          intro: 't bật hơi mạnh hơn d. ü đọc như "uy" chu môi tròn.',
+          id: 'py3', type: 'pinyin', title: 'Thanh mẫu d t n l', sayTitle: 'Thanh mẫu {d}, {t}, {n}, {l}',
+          sounds: ['d', 't', 'n', 'l', 'ü'],
+          intro: '{d} gần "t" tiếng Việt, {t} bật hơi mạnh hơn, gần "th". Vần {ü} đọc như "uy" nhưng giữ môi tròn.',
           words: [
             { h: '大', p: 'dà', v: 'to, lớn' },
             { h: '他', p: 'tā', v: 'anh ấy' },
@@ -46,8 +49,9 @@ window.COURSE = {
           ]
         },
         {
-          id: 'py4', type: 'pinyin', title: 'g k h · j q x',
-          intro: 'j q x đứng trước i, ü. q đọc gần "ch" bật hơi, x gần "x" nhẹ.',
+          id: 'py4', type: 'pinyin', title: 'g k h · j q x', sayTitle: 'Thanh mẫu {g}, {k}, {h} và {j}, {q}, {x}',
+          sounds: ['g', 'k', 'h', 'j', 'q', 'x'],
+          intro: '{j}, {q}, {x} chỉ đứng trước vần "i" và {ü}. {q} gần "ch" tiếng Việt nhưng bật hơi, {x} gần "x" tiếng Việt, miệng dẹt như cười.',
           words: [
             { h: '哥', p: 'gē', v: 'anh trai' },
             { h: '口', p: 'kǒu', v: 'miệng' },
@@ -58,8 +62,9 @@ window.COURSE = {
           ]
         },
         {
-          id: 'py5', type: 'pinyin', title: 'zh ch sh r · z c s',
-          intro: 'zh ch sh r: uốn lưỡi. z c s: đầu lưỡi thẳng, chạm sau răng.',
+          id: 'py5', type: 'pinyin', title: 'zh ch sh r · z c s', sayTitle: 'Thanh mẫu {zh}, {ch}, {sh}, {r} và {z}, {c}, {s}',
+          sounds: ['zh', 'ch', 'sh', 'r', 'z', 'c', 's'],
+          intro: '{zh}, {ch}, {sh}, {r}: cong đầu lưỡi lên. {z}, {c}, {s}: đầu lưỡi thẳng, chạm sau răng cửa.',
           words: [
             { h: '中', p: 'zhōng', v: 'giữa; Trung (Quốc)' },
             { h: '吃', p: 'chī', v: 'ăn' },
